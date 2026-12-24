@@ -1390,6 +1390,7 @@ function renderMasteryPips(count) {
 }
 
 function openDiscoveryModal(entry) {
+  exitMobileTyping();
   isPaused = true; SFX.discover(); renderBuddy("Inspired", "Nouveau mot ! ✨");
   document.getElementById("discLevelBadge").textContent = `NV. ${entry.level}${entry.shiny ? " ★" : ""} · ${entry.cefr}`;
   document.getElementById("discFr").textContent = entry.fr;
@@ -1408,10 +1409,11 @@ function openDiscoveryModal(entry) {
 
 function closeDiscoveryModal() {
   document.getElementById("discoveryModal").classList.remove("open");
-  isPaused = false; activeElapsedSec = 0; SFX.click();
-  if (window.innerWidth > 860) {
-    setTimeout(() => document.getElementById("answerInput").focus(), 40);
-  }
+  isPaused = false;
+  activeElapsedSec = 0;
+  SFX.click();
+  userTappedInput = true;
+  document.getElementById("answerInput").focus();
 }
 
 function checkAnswerMatch(raw, entry) {
