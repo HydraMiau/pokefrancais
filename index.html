@@ -1409,6 +1409,9 @@ function openDiscoveryModal(entry) {
 function closeDiscoveryModal() {
   document.getElementById("discoveryModal").classList.remove("open");
   isPaused = false; activeElapsedSec = 0; SFX.click();
+  if (window.innerWidth > 860) {
+    setTimeout(() => document.getElementById("answerInput").focus(), 40);
+  }
 }
 
 function checkAnswerMatch(raw, entry) {
