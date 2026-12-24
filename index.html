@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POKÉFRANÇAIS — Expedición Lexi-Dex</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23111' d='M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z'/%3E%3Cpath fill='%232563eb' d='M5 2h2v5H2V5h1V3h2z'/%3E%3Cpath fill='%23fff' d='M7 2h2v5H7zM2 9h12v2h-1v2h-2v1H5v-1H3v-2H2z'/%3E%3Cpath fill='%23ef476f' d='M9 2h2v1h2v2h1v2H9z'/%3E%3Cpath fill='%23111' d='M1 7h14v2H1zM6 6h4v4H6z'/%3E%3Cpath fill='%23fff' d='M7 7h2v2H7z'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#141824">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="POKÉFRANÇAIS">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #141824;
+  --panel-top: #25304d;
+  --panel-bot: #192136;
+  --panel-inner: #121726;
+  --border-gold: #f5c542;
+  --border-cream: #f8f1d4;
+  --accent-red: #ef476f;
+  --accent-green: #06d6a0;
+  --accent-blue: #4cc9f0;
+  --accent-yellow: #ffd166;
+  --accent-purple: #c77dff;
+  --text-main: #fffdf5;
+  --text-muted: #a9b4d0;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-word: 'Nunito', 'Segoe UI', sans-serif;
+  --font-body: 'VT323', monospace;
+  --vv-top: 0px;
+  --vv-h: 100vh;
+}
+body.word-pixel { --font-word: 'Press Start 2P', monospace; }
+
+/* 14 TEMAS VISUALES */
+body[data-theme="emerald"] { --bg-dark:#0c1f18;--panel-top:#1b4332;--panel-bot:#122e23;--panel-inner:#0a1c15;--border-cream:#d8f3dc;--accent-blue:#52b788;--accent-green:#74c69d;--accent-yellow:#ffe066;--text-muted:#95d5b2; }
+body[data-theme="ruby"] { --bg-dark:#210e14;--panel-top:#4a1c28;--panel-bot:#2e1119;--panel-inner:#1a090e;--border-cream:#ffd6cc;--accent-blue:#ff8fa3;--accent-green:#ffb703;--accent-yellow:#ffd166;--text-muted:#e0a6b3; }
+body[data-theme="gameboy"] { --bg-dark:#0f380f;--panel-top:#306230;--panel-bot:#1f471f;--panel-inner:#0f380f;--border-cream:#9bbc0f;--border-gold:#9bbc0f;--accent-red:#8bac0f;--accent-green:#9bbc0f;--accent-blue:#8bac0f;--accent-yellow:#9bbc0f;--accent-purple:#8bac0f;--text-main:#9bbc0f;--text-muted:#8bac0f; }
+body[data-theme="umbreon"] { --bg-dark:#0a0c14;--panel-top:#1a1f33;--panel-bot:#111422;--panel-inner:#080a12;--border-cream:#ffd166;--border-gold:#ffea00;--accent-blue:#00f5d4;--accent-yellow:#ffd166;--text-muted:#8e9cc4; }
+body[data-theme="sakura"] { --bg-dark:#231326;--panel-top:#45244a;--panel-bot:#2d1730;--panel-inner:#1b0d1e;--border-cream:#ffe5ec;--accent-blue:#ff9ebb;--accent-green:#80ed99;--accent-yellow:#ffe66d;--text-muted:#dfbad9; }
+body[data-theme="arceus"] { --bg-dark:#191729;--panel-top:#383354;--panel-bot:#242038;--panel-inner:#141224;--border-cream:#fff8d6;--border-gold:#ffe066;--accent-blue:#a0e7e5;--accent-green:#b4f8c8;--accent-yellow:#ffe066;--text-muted:#cfc8eb; }
+body[data-theme="distortion"] { --bg-dark:#100817;--panel-top:#2c1438;--panel-bot:#1a0b24;--panel-inner:#0d0514;--border-cream:#ff4d6d;--border-gold:#ffba08;--accent-blue:#ff758f;--accent-green:#c77dff;--accent-yellow:#ffba08;--text-muted:#c9a7d9; }
+body[data-theme="terastal"] { --bg-dark:#071929;--panel-top:#10375c;--panel-bot:#0a233d;--panel-inner:#051321;--border-cream:#72efdd;--border-gold:#ff70a6;--accent-blue:#48bfe3;--accent-green:#72efdd;--accent-yellow:#ffea00;--text-muted:#98d8eb; }
+body[data-theme="champion"] { --bg-dark:#1c1506;--panel-top:#473610;--panel-bot:#2b2009;--panel-inner:#171104;--border-cream:#ffe066;--border-gold:#fff3b0;--accent-blue:#ffd166;--accent-green:#ffea00;--accent-yellow:#fff3b0;--text-muted:#e6cc80; }
+body[data-theme="eternatus"] { --bg-dark:#090612;--panel-top:#290d36;--panel-bot:#160721;--panel-inner:#08040f;--border-cream:#ff006e;--border-gold:#00f5d4;--accent-blue:#00f5d4;--accent-green:#ff006e;--accent-yellow:#ffbe0b;--text-muted:#d49be8; }
+body[data-theme="necrozma"] { --bg-dark:#07060d;--panel-top:#261e0c;--panel-bot:#120f08;--panel-inner:#05050a;--border-cream:#fff3b0;--border-gold:#fff;--accent-blue:#ffd166;--accent-green:#fff3b0;--accent-yellow:#fff;--text-muted:#e0cf8c; }
+body[data-theme="palace"] { --bg-dark:#0d1b2a;--panel-top:#1b3a5c;--panel-bot:#12263d;--panel-inner:#081321;--border-cream:#f8f9fa;--border-gold:#ffd166;--accent-blue:#90e0ef;--accent-green:#ffd166;--accent-yellow:#fff3b0;--text-muted:#caf0f8; }
+body[data-theme="singularity"] { --bg-dark:#06040f;--panel-top:#211042;--panel-bot:#0f0724;--panel-inner:#050212;--border-cream:#00f5d4;--border-gold:#ffe066;--accent-blue:#00f5d4;--accent-green:#ffe066;--accent-yellow:#ff70a6;--text-muted:#c8b6ff; }
+
+* { box-sizing: border-box; user-select: none; }
+input, textarea { user-select: text; }
+body {
+  margin: 0; padding: 0; background: var(--bg-dark); color: var(--text-main);
+  font-family: var(--font-body); font-size: 20px; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+canvas, img.pixel-art { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+.pmd-box {
+  background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+  border: 4px solid var(--border-cream);
+  box-shadow: inset 0 0 0 3px var(--panel-inner), 0 6px 0 rgba(0,0,0,0.45);
+  border-radius: 6px;
+}
+.pmd-box-gold {
+  background: linear-gradient(180deg, #32294a 0%, #1d1730 100%);
+  border: 4px solid var(--border-gold);
+  box-shadow: inset 0 0 0 3px #161026, 0 6px 0 rgba(0,0,0,0.5), 0 0 20px rgba(245,197,66,0.25);
+  border-radius: 6px;
+}
+
+/* 16 POKEBALLS */
+.ball-style { border-radius:50%; border:3px solid #111; position:relative; background:linear-gradient(180deg,#ef476f 0% 45%,#111 45% 55%,#fff 55% 100%); }
+.ball-style::after { content:''; position:absolute; width:30%; height:30%; background:#fff; border:2px solid #111; border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); }
+.ball-great { background:radial-gradient(circle at 22% 24%,#ef476f 0 18%,transparent 19%),radial-gradient(circle at 78% 24%,#ef476f 0 18%,transparent 19%),linear-gradient(180deg,#2b82e3 0% 45%,#111 45% 55%,#fff 55% 100%); }
+.ball-ultra { background:linear-gradient(90deg,transparent 36%,#ffd166 36% 64%,transparent 64%),linear-gradient(180deg,#2b2d42 0% 45%,#111 45% 55%,#fff 55% 100%); }
+.ball-premier { background:linear-gradient(180deg,#fff 0% 44%,#ef476f 44% 56%,#f0f0f0 56% 100%); }
+.ball-love { background:radial-gradient(circle at 50% 25%,#fff0f5 0 22%,transparent 23%),linear-gradient(180deg,#ff70a6 0% 45%,#111 45% 55%,#ffe5ec 55% 100%); }
+.ball-dusk { background:radial-gradient(circle at 50% 24%,#111 0 20%,transparent 21%),linear-gradient(180deg,#1b7a43 0% 45%,#ef476f 45% 55%,#183a28 55% 100%); }
+.ball-luxury { background:linear-gradient(180deg,#1e1e26 0% 38%,#ffd166 38% 46%,#ef476f 46% 54%,#ffd166 54% 62%,#1e1e26 62% 100%); }
+.ball-master { background:radial-gradient(circle at 22% 24%,#ff5da2 0 18%,transparent 19%),radial-gradient(circle at 78% 24%,#ff5da2 0 18%,transparent 19%),linear-gradient(180deg,#7b2cbf 0% 45%,#111 45% 55%,#f8f9fa 55% 100%); box-shadow:0 0 10px rgba(199,125,255,0.85); }
+.ball-beast { background:linear-gradient(135deg,transparent 40%,#ffd166 40% 48%,transparent 48%),linear-gradient(45deg,transparent 40%,#ffd166 40% 48%,transparent 48%),linear-gradient(180deg,#1d4ed8 0% 46%,#111 46% 54%,#38bdf8 54% 100%); box-shadow:0 0 10px rgba(56,189,248,0.85); }
+.ball-cherish { background:linear-gradient(180deg,#d90429 0% 44%,#111 44% 56%,#ef233c 56% 100%); box-shadow:0 0 10px rgba(239,35,60,0.9); }
+.ball-gs { background:linear-gradient(180deg,#ffd166 0% 45%,#8a5a00 45% 55%,#e5e5e5 55% 100%); box-shadow:0 0 12px rgba(255,209,102,0.95); }
+.ball-astral { background:conic-gradient(#ffd166,#fff,#c77dff,#4cc9f0,#ffd166); box-shadow:0 0 14px #ffe066; }
+.ball-origin { background:radial-gradient(circle at 50% 25%,#00f5d4 0 22%,transparent 23%),linear-gradient(180deg,#1b263b 0% 44%,#f72585 44% 56%,#415a77 56% 100%); box-shadow:0 0 14px #00f5d4; }
+.ball-dynamax { background:linear-gradient(180deg,#ff0054 0% 42%,#111 42% 58%,#fff 58% 100%); box-shadow:0 0 16px #ff0054; }
+.ball-tera { background:conic-gradient(#72efdd,#48bfe3,#c77dff,#ff70a6,#ffe066,#72efdd); box-shadow:0 0 16px #72efdd; }
+.ball-genesis { background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffe066 22% 55%,#b8860b 85%); box-shadow:0 0 18px #ffe066; }
+
+/* AURAS */
+@keyframes auraPulse { 0%,100%{box-shadow:0 0 14px var(--a1),inset 0 0 10px var(--a2);} 50%{box-shadow:0 0 28px var(--a1),0 0 42px var(--a2);} }
+@keyframes godGlow { 0%{border-color:#ffe066;box-shadow:0 0 24px #ffe066;} 33%{border-color:#00f5d4;box-shadow:0 0 28px #00f5d4;} 66%{border-color:#ff006e;box-shadow:0 0 28px #ff006e;} 100%{border-color:#ffe066;box-shadow:0 0 24px #ffe066;} }
+[data-aura="electric"] { --a1:rgba(255,230,0,0.9);--a2:rgba(76,201,240,0.55);border-color:#ffe600 !important;animation:auraPulse 1.6s infinite; }
+[data-aura="sacredfire"] { --a1:rgba(255,94,0,0.95);--a2:rgba(255,209,102,0.65);border-color:#ff6b35 !important;animation:auraPulse 1.4s infinite; }
+[data-aura="teracrystal"] { border-width:4px !important;animation:godGlow 2.4s linear infinite; }
+[data-aura="celestial"] { --a1:rgba(199,125,255,0.95);--a2:rgba(0,245,212,0.65);border-color:#e0aaff !important;animation:auraPulse 1.8s infinite; }
+[data-aura="emperor"] { --a1:rgba(255,224,102,1);--a2:rgba(255,255,255,0.85);border-color:#fff3b0 !important;animation:auraPulse 1.2s infinite; }
+[data-aura="infinity"] { --a1:rgba(0,245,212,0.95);--a2:rgba(131,56,236,0.85);border-color:#00f5d4 !important;animation:auraPulse 1.25s infinite; }
+[data-aura="bigbang"] { border-width:4px !important;animation:godGlow 2s linear infinite; }
+[data-aura="joyogod"] { border-width:5px !important;animation:godGlow 1.3s linear infinite;outline:3px solid rgba(255,255,255,0.55);outline-offset:2px; }
+
+/* TOP BAR */
+.top-bar { width:100%; max-width:1020px; padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; }
+.brand { display:flex; align-items:center; gap:10px; }
+.pokeball-icon { width:28px; height:28px; flex-shrink:0; box-shadow:0 3px 0 rgba(0,0,0,0.4); }
+.brand-title { font-family:var(--font-pixel); font-size:13px; color:var(--accent-yellow); text-shadow:3px 3px 0 #111; }
+.title-banner { font-family:var(--font-pixel); font-size:8px; color:var(--accent-blue); margin-top:2px; }
+
+.stats-pills { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.stat-pill { background:var(--panel-inner); border:2px solid #48567a; padding:5px 9px; border-radius:4px; font-family:var(--font-pixel); font-size:9px; display:flex; align-items:center; gap:5px; }
+.stat-pill span.val { color:var(--accent-green); }
+.stat-pill.coins span.val, .stat-pill.streak span.val { color:var(--accent-yellow); }
+.combo-badge { font-family:var(--font-pixel); font-size:9px; padding:4px 7px; border-radius:4px; border:2px solid #111; background:#3b4563; color:#fff; }
+.combo-badge.x2 { background:#4cc9f0; color:#051c26; }
+.combo-badge.x3 { background:#c77dff; color:#190629; }
+.combo-badge.x5 { background:linear-gradient(135deg,#ffd166,#ff595e,#c77dff); color:#fff; animation:shinyPulse 1.1s infinite; }
+
+.nav-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+.btn {
+  font-family:var(--font-pixel); font-size:9px; padding:8px 10px; border:3px solid #111; border-radius:4px;
+  cursor:pointer; color:#111; background:var(--border-cream);
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,0.2), 0 4px 0 #111; transition:transform 0.08s;
+  display:inline-flex; align-items:center; gap:5px;
+}
+.btn:hover { filter:brightness(1.07); transform:translateY(-1px); }
+.btn:active { transform:translateY(3px); box-shadow:0 1px 0 #111; }
+.btn-primary { background:var(--accent-yellow); color:#111; }
+.btn-green { background:var(--accent-green); color:#0a2018; }
+.btn-blue { background:var(--accent-blue); color:#081d29; }
+.btn-red { background:var(--accent-red); color:#fff; }
+.btn-purple { background:var(--accent-purple); color:#190826; }
+.btn-dark { background:#313e63; color:#fff; border-color:#6b7ba6; }
+.btn-toggle.active { background:var(--accent-green); color:#08241b; border-color:#111; }
+.btn-toggle.inactive { background:#2c3550; color:#9aa7c7; border-color:#4f5e87; }
+
+.game-shell { width:100%; max-width:1020px; padding:0 14px 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.sync-strip { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:6px 12px; font-size:17px; background:var(--panel-inner); border:2px solid #3c4b75; border-radius:6px; color:var(--text-muted); }
+.sync-strip strong { color:var(--accent-blue); }
+.sync-strip.ready strong { color:var(--accent-green); }
+
+.mode-switcher { display:flex; gap:8px; align-items:center; justify-content:center; flex-wrap:wrap; padding:8px 12px; }
+.mode-btn { font-family:var(--font-pixel); font-size:9px; padding:8px 12px; border:3px solid #111; border-radius:5px; cursor:pointer; background:#232d4a; color:#b5c1e0; box-shadow:0 4px 0 #111; }
+.mode-btn.active { background:linear-gradient(180deg,#ffd166,#f4a261); color:#161008; }
+
+.level-strip { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:10px 16px; gap:10px; }
+.level-info { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.level-badge { font-family:var(--font-pixel); font-size:11px; padding:6px 10px; background:var(--accent-blue); color:#081b26; border:2px solid #111; border-radius:4px; }
+.level-badge.shiny { background:linear-gradient(135deg,#ffd166,#ff9f1c,#fff3b0); color:#241400; animation:shinyPulse 2s infinite; }
+.level-name { font-family:var(--font-pixel); font-size:11px; color:#fff; text-shadow:2px 2px 0 #111; }
+.level-sub { font-size:19px; color:var(--accent-yellow); }
+.quick-toggles { display:flex; flex-wrap:wrap; gap:7px; }
+
+/* ARENA */
+.arena-wrapper { position:relative; width:100%; height:395px; overflow:hidden; border:4px solid var(--border-cream); border-radius:8px; box-shadow:0 8px 0 rgba(0,0,0,0.45); background:#1a233a; }
+.arena-wrapper.shiny-arena { border-color:var(--border-gold); box-shadow:0 8px 0 rgba(0,0,0,0.5), 0 0 25px rgba(245,197,66,0.28); }
+#bgCanvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+.timer-container { position:absolute; top:12px; left:14px; right:14px; z-index:5; display:flex; align-items:center; gap:8px; }
+.timer-label { font-family:var(--font-pixel); font-size:10px; background:rgba(15,20,35,0.88); padding:6px 8px; border:2px solid #fff; border-radius:4px; white-space:nowrap; }
+.timer-track { flex:1; height:18px; background:rgba(15,20,35,0.85); border:3px solid #fff; border-radius:4px; overflow:hidden; padding:2px; }
+.timer-fill { height:100%; width:100%; background:linear-gradient(90deg,#06d6a0,#4cc9f0); transition:width 0.1s linear; }
+.timer-fill.warn { background:linear-gradient(90deg,#ffd166,#ff9f1c); }
+.timer-fill.danger { background:linear-gradient(90deg,#ef476f,#ff0054); }
+.crit-indicator { font-family:var(--font-pixel); font-size:8px; padding:5px 7px; border-radius:4px; border:2px solid #ffd166; background:rgba(255,209,102,0.2); color:#ffd166; white-space:nowrap; }
+.crit-indicator.expired { opacity:0.25; border-color:#666; color:#888; }
+
+/* WORD CARD */
+.word-stage { position:absolute; top:48px; left:50%; transform:translateX(-50%); z-index:6; max-width:92%; }
+.word-card {
+  background:rgba(18,24,42,0.93); border:4px solid var(--border-cream); border-radius:8px;
+  padding:10px 36px 10px 24px; min-width:210px; text-align:center; box-shadow:0 6px 0 rgba(0,0,0,0.45); position:relative;
+}
+.word-card.shiny { border-color:var(--border-gold); box-shadow:0 6px 0 rgba(0,0,0,0.5), 0 0 18px rgba(255,209,102,0.4); }
+.word-tag { font-family:var(--font-pixel); font-size:9px; color:var(--accent-yellow); min-height:14px; margin-bottom:4px; }
+.word-tag.hidden { opacity:0; visibility:hidden; }
+.word-main { font-family:var(--font-word); font-weight:800; font-size:38px; line-height:1.12; color:#fff; text-shadow:3px 3px 0 #0b0f1c; }
+.word-dir-badge { font-family:var(--font-pixel); font-size:8px; color:var(--accent-blue); margin-top:4px; }
+.tts-btn {
+  position:absolute; top:6px; right:6px; background:rgba(255,255,255,0.12); border:2px solid rgba(255,255,255,0.35);
+  color:#fff; border-radius:4px; cursor:pointer; font-size:15px; padding:3px 6px; line-height:1;
+}
+.tts-btn:hover { background:var(--accent-blue); color:#111; }
+
+/* POKEMON STAGE */
+.pokemon-stage { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); z-index:5; display:flex; flex-direction:column; align-items:center; }
+.sprite-holder { position:relative; width:136px; height:136px; display:flex; align-items:center; justify-content:center; }
+.ground-shadow { position:absolute; bottom:10px; width:90px; height:20px; background:rgba(0,0,0,0.42); border-radius:50%; z-index:1; }
+#spriteCanvas, #spriteFallbackImg { position:relative; z-index:2; max-width:128px; max-height:128px; transition:filter 0.35s ease; }
+#spriteFallbackImg { width:104px; height:104px; object-fit:contain; display:none; animation:pixelBob 0.7s steps(2) infinite; }
+.silhouette { filter:brightness(0) drop-shadow(0 0 6px rgba(76,201,240,0.75)) !important; }
+.silhouette-shiny { filter:brightness(0) drop-shadow(0 0 8px rgba(255,209,102,0.95)) !important; }
+.shiny-tint { filter:hue-rotate(38deg) saturate(1.4) drop-shadow(0 0 8px rgba(255,215,0,0.9)); }
+
+.poke-plate { margin-top:-2px; background:rgba(15,20,36,0.92); border:2px solid var(--border-cream); border-radius:20px; padding:4px 14px; display:flex; align-items:center; gap:10px; z-index:6; }
+.poke-name { font-family:var(--font-pixel); font-size:10px; color:#fff; }
+.mastery-pips { display:flex; gap:5px; }
+.pip { width:14px; height:14px; border-radius:50%; border:2px solid #111; background:#3b4563; position:relative; }
+.pip.mastered { box-shadow:0 0 8px rgba(255,209,102,0.95); }
+
+.portrait-widget { position:absolute; bottom:14px; left:14px; z-index:7; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.portrait-tag { font-family:var(--font-pixel); font-size:7px; background:rgba(12,16,30,0.85); color:var(--text-muted); padding:2px 6px; border-radius:3px; }
+.pmd-portrait-frame { width:72px; height:72px; background:#141a2b; border:3px solid var(--border-cream); border-radius:4px; overflow:hidden; box-shadow:0 4px 0 rgba(0,0,0,0.5); }
+.pmd-portrait-frame.shiny { border-color:var(--border-gold); }
+.pmd-portrait-frame img { width:100%; height:100%; object-fit:cover; }
+
+.buddy-widget { position:absolute; bottom:14px; right:14px; z-index:7; display:flex; flex-direction:column; align-items:flex-end; gap:5px; cursor:pointer; }
+.buddy-bubble { background:rgba(18,24,42,0.94); border:2px solid var(--accent-yellow); border-radius:6px; padding:3px 8px; font-size:16px; color:#fff; max-width:165px; text-align:center; }
+.buddy-frame { width:72px; height:72px; background:#141a2b; border:3px solid var(--accent-green); border-radius:4px; overflow:hidden; box-shadow:0 4px 0 rgba(0,0,0,0.5); }
+.buddy-frame.shiny { border-color:var(--border-gold); }
+.buddy-frame img { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+
+.thrown-ball { position:absolute; width:38px; height:38px; z-index:20; pointer-events:none; display:none; left:50%; bottom:70px; transform:translateX(-50%); }
+.float-msg { position:absolute; top:46%; left:50%; transform:translate(-50%,-50%); font-family:var(--font-pixel); font-size:14px; text-shadow:3px 3px 0 #111; z-index:25; pointer-events:none; animation:floatUp 1.25s ease-out forwards; white-space:nowrap; }
+.fx-particle { position:absolute; z-index:24; pointer-events:none; font-size:16px; line-height:1; }
+
+/* COMMAND PANEL + FRENCH ACCENT HELPER */
+.command-panel { padding:14px 18px; display:flex; flex-direction:column; gap:8px; }
+.dialogue-row { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.dialogue-text { font-size:21px; color:var(--border-cream); text-shadow:2px 2px 0 #0d1220; min-height:26px; flex:1; }
+.dialogue-text.good { color:var(--accent-green); }
+.dialogue-text.bad { color:var(--accent-red); }
+.dialogue-text.gold { color:var(--accent-yellow); }
+.input-row { display:flex; gap:10px; align-items:stretch; flex-wrap:wrap; }
+.answer-wrap { flex:1; min-width:210px; }
+#answerInput { width:100%; font-family:var(--font-word); font-weight:700; font-size:22px; padding:10px 14px; background:var(--panel-inner); color:#fff; border:3px solid var(--accent-blue); border-radius:6px; outline:none; }
+#answerInput:focus { border-color:var(--accent-yellow); }
+
+.accent-bar { display:none; gap:5px; flex-wrap:wrap; align-items:center; }
+.accent-bar.show { display:flex; }
+.acc-key {
+  font-family:var(--font-word); font-weight:700; font-size:16px; padding:3px 9px;
+  background:var(--panel-inner); color:var(--accent-yellow); border:2px solid #4d5f8f; border-radius:4px; cursor:pointer;
+}
+.acc-key:hover { background:var(--accent-blue); color:#111; }
+.controls-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:17px; color:var(--text-muted); }
+
+/* TOAST & MODALS */
+.ach-toast { position:fixed; top:18px; right:18px; z-index:300; max-width:340px; padding:12px 16px; display:none; align-items:center; gap:12px; }
+.ach-toast.show { display:flex; }
+.modal-backdrop { position:fixed; inset:0; background:rgba(7,10,20,0.85); z-index:100; display:none; align-items:center; justify-content:center; padding:16px; }
+.modal-backdrop.open { display:flex; }
+.modal-card { width:100%; max-width:820px; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; animation:popIn 0.2s ease-out; }
+.modal-card.compact { max-width:540px; }
+.modal-header { padding:13px 18px; background:var(--panel-inner); border-bottom:3px solid var(--border-cream); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.modal-title { font-family:var(--font-pixel); font-size:12px; color:var(--accent-yellow); }
+.modal-body { padding:16px 18px; overflow-y:auto; flex:1; }
+
+.levels-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.levels-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(225px,1fr)); gap:12px; }
+.level-card { background:var(--panel-inner); border:3px solid #4c5d8a; border-radius:6px; padding:12px; cursor:pointer; display:flex; flex-direction:column; gap:6px; }
+.level-card.active { border-color:var(--accent-green); }
+.level-card.shiny-card { border-color:#a6822d; background:#261e38; }
+.level-card-top { display:flex; justify-content:space-between; font-family:var(--font-pixel); font-size:10px; }
+.level-card-title { font-family:var(--font-pixel); font-size:11px; color:#fff; }
+.mini-bar { height:10px; background:#0d1221; border:2px solid #425075; border-radius:3px; overflow:hidden; }
+.mini-bar-fill { height:100%; background:var(--accent-green); }
+.shiny-card .mini-bar-fill { background:var(--accent-yellow); }
+
+.shop-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px; }
+.shop-card { background:var(--panel-inner); border:3px solid #465580; border-radius:6px; padding:12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; }
+.shop-card.owned { border-color:var(--accent-blue); }
+.shop-card.equipped { border-color:var(--accent-green); }
+.shop-preview { width:54px; height:54px; display:flex; align-items:center; justify-content:center; font-size:32px; }
+.theme-swatch { width:54px; height:42px; border-radius:6px; border:3px solid #fff; display:flex; overflow:hidden; }
+.theme-swatch div { flex:1; }
+.shop-name { font-family:var(--font-pixel); font-size:9px; color:#fff; line-height:1.4; }
+.shop-desc { font-size:17px; color:var(--text-muted); line-height:1.1; flex:1; }
+
+.dex-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.dex-filters select, .dex-filters input { font-family:var(--font-body); font-size:20px; padding:6px 10px; background:var(--panel-inner); color:#fff; border:2px solid #596c9e; border-radius:4px; }
+.dex-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:10px; }
+.dex-cell { background:var(--panel-inner); border:3px solid #3c4a70; border-radius:6px; padding:8px 6px; text-align:center; cursor:pointer; }
+.dex-cell.captured { border-color:var(--accent-green); }
+.dex-cell.captured.shiny { border-color:var(--border-gold); background:#2c213d; }
+.dex-cell.unseen { opacity:0.55; cursor:default; }
+.dex-cell-num { font-family:var(--font-pixel); font-size:8px; color:var(--text-muted); display:flex; justify-content:space-between; }
+.dex-cell-img { width:54px; height:54px; margin:4px auto; display:block; }
+.dex-cell-word { font-family:var(--font-word); font-weight:800; font-size:16px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dex-cell-es { font-size:16px; color:var(--accent-yellow); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dex-pips { display:flex; justify-content:center; gap:3px; margin-top:4px; }
+.dex-pip { width:8px; height:8px; border-radius:50%; background:#364161; }
+.dex-pip.on { background:var(--accent-red); }
+.dex-pip.done { background:var(--accent-green); }
+.dex-detail-box { background:var(--panel-inner); border:3px solid var(--accent-yellow); border-radius:6px; padding:14px; margin-bottom:14px; display:none; gap:16px; align-items:center; flex-wrap:wrap; }
+.dex-detail-box.open { display:flex; }
+
+.setting-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:2px dashed #313d61; gap:12px; flex-wrap:wrap; }
+.setting-row select { font-family:var(--font-body); font-size:20px; padding:5px 10px; background:var(--panel-inner); color:#fff; border:2px solid var(--accent-blue); border-radius:4px; }
+footer.credits { width:100%; max-width:1020px; text-align:center; padding:8px 14px 16px; font-size:15px; color:var(--text-muted); }
+footer.credits a { color:var(--accent-blue); text-decoration:none; }
+
+/* MOBILE FLOATING TYPING MODE (ONLY ON EXPLICIT USER TAP!) */
+.mob-close-kb { display:none; }
+@media (max-width: 860px) {
+  body.mobile-typing { overflow:hidden; }
+  body.mobile-typing #arenaWrapper { position:fixed; top:var(--vv-top); left:0; right:0; height:var(--vv-h); z-index:90; border-radius:0; border-left:none; border-right:none; margin:0; }
+  body.mobile-typing .word-stage { top:38px; }
+  body.mobile-typing .word-card { padding:6px 32px 6px 14px; min-width:170px; background:rgba(16,22,38,0.88); }
+  body.mobile-typing .word-main { font-size:26px; }
+  body.mobile-typing .pokemon-stage { bottom:108px; }
+  body.mobile-typing .sprite-holder { width:100px; height:100px; }
+  body.mobile-typing .buddy-widget { bottom:114px; right:8px; }
+  body.mobile-typing .buddy-frame { width:48px; height:48px; }
+  body.mobile-typing .buddy-bubble, body.mobile-typing .portrait-widget { display:none; }
+  body.mobile-typing .command-panel {
+    position:fixed; left:8px; right:8px; top:calc(var(--vv-top) + var(--vv-h) - 108px); z-index:96;
+    padding:7px 10px; gap:5px; background:rgba(18,24,42,0.88); backdrop-filter:blur(6px);
+    border:3px solid var(--border-gold);
+  }
+  body.mobile-typing .dialogue-row { flex-wrap:nowrap; gap:5px; }
+  body.mobile-typing .dialogue-text { font-size:15px; min-height:18px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  body.mobile-typing .input-row { flex-wrap:nowrap; gap:6px; }
+  body.mobile-typing #answerInput { font-size:18px; padding:6px 10px; }
+  body.mobile-typing .controls-footer { display:none; }
+  body.mobile-typing .mob-close-kb { display:inline-flex; }
+}
+
+@keyframes pixelBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+@keyframes shakeHard { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-9px) rotate(-3deg);} 75%{transform:translateX(9px) rotate(3deg);} }
+@keyframes screenShake { 0%,100%{transform:translate(0,0);} 25%{transform:translate(-5px,3px);} 75%{transform:translate(5px,-3px);} }
+@keyframes hitFlash { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+@keyframes ballWobble { 0%,100%{transform:translateX(-50%) rotate(0);} 25%{transform:translateX(-58%) rotate(-22deg);} 75%{transform:translateX(-42%) rotate(22deg);} }
+@keyframes floatUp { 0%{opacity:1;transform:translate(-50%,-20%);} 100%{opacity:0;transform:translate(-50%,-145%);} }
+@keyframes popIn { 0%{opacity:0;transform:scale(0.92);} 100%{opacity:1;transform:scale(1);} }
+@keyframes shinyPulse { 0%,100%{filter:brightness(1);} 50%{filter:brightness(1.25);} }
+.anim-shake { animation:shakeHard 0.4s ease-in-out !important; }
+.anim-hit { animation:hitFlash 0.35s steps(2) 2 !important; }
+.anim-screen-shake { animation:screenShake 0.28s ease-in-out; }
+.anim-wobble { animation:ballWobble 0.45s ease-in-out 3; }
+</style>
+</head>
+<body>
+
+<div class="pmd-box-gold ach-toast" id="achToast">
+  <div style="font-size:32px;" id="achToastIcon">🏆</div>
+  <div>
+    <div style="font-family:var(--font-pixel);font-size:10px;color:var(--accent-yellow);margin-bottom:4px;" id="achToastTitle">¡LOGRO!</div>
+    <div style="font-size:18px;color:#fff;" id="achToastSub"></div>
+  </div>
+</div>
+
+<header class="top-bar">
+  <div class="brand">
+    <div class="pokeball-icon ball-style" id="headerBallIcon"></div>
+    <div>
+      <div class="brand-title">POKÉFRANÇAIS</div>
+      <div style="font-size:14px;color:var(--text-muted);line-height:1;">Lexi-Dex Completa (CEFR A1→C2)</div>
+      <div class="title-banner" id="playerTitleBanner">🎒 Explorador Novato</div>
+    </div>
+  </div>
+  <div class="stats-pills">
+    <div class="stat-pill">CAP: <span class="val" id="statCaptured">0</span>/<span id="statTotal">360</span></div>
+    <div class="stat-pill coins">🪙 <span class="val" id="statCoins">0</span></div>
+    <div class="stat-pill streak">🔥 <span class="val" id="statStreak">0</span></div>
+    <span class="combo-badge" id="comboBadge">x1</span>
+    <div class="stat-pill">NV.<span class="val" id="statTrainerLv">1</span></div>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn btn-primary" onclick="openLevelsModal()">🗺️ NIVELES</button>
+    <button class="btn btn-blue" onclick="openDexModal()">📖 DEX</button>
+    <button class="btn btn-purple" onclick="openShopModal()">🎨 TIENDA</button>
+    <button class="btn btn-dark" onclick="openSettingsModal()">⚙️</button>
+  </div>
+</header>
+
+<main class="game-shell">
+  <div class="sync-strip" id="syncStrip">
+    <div id="syncStatusText">📚 Cargadas <strong>360</strong> palabras base · Sincronizando diccionario completo CEFR A1–C2 (+8.000 palabras)...</div>
+    <div id="critRecordText">⚡ Críticos: 0 · Mejor racha: 0</div>
+  </div>
+
+  <section class="pmd-box mode-switcher" id="modeSwitcherBar">
+    <button class="mode-btn active" id="btnModeNormal" onclick="switchGameMode('vocab')">🇫🇷 VOCABULARIO (A1→C2)</button>
+  </section>
+
+  <section class="pmd-box level-strip" id="levelStrip">
+    <div class="level-info">
+      <span class="level-badge" id="levelBadge">NV. 1</span>
+      <div>
+        <div class="level-name" id="levelName">GEN 1: KANTO</div>
+        <div class="level-sub" id="levelSub">CEFR A1 Básico — Saludos y esencia</div>
+      </div>
+    </div>
+    <div class="quick-toggles">
+      <button class="btn btn-toggle active" id="btnHintTag" onclick="toggleHintTag()" title="Atajo: TAB">🏷️ PISTA: ON</button>
+      <button class="btn btn-purple" id="btnDirMode" onclick="toggleDirectionMode()">🇫🇷 FR → ES</button>
+      <button class="btn btn-dark" id="btnSound" onclick="toggleSound()">🔊</button>
+    </div>
+  </section>
+
+  <section class="arena-wrapper" id="arenaWrapper">
+    <canvas id="bgCanvas" width="240" height="100"></canvas>
+
+    <div class="timer-container">
+      <div class="timer-label" id="timerLabel">⏸️ 12.0s</div>
+      <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+      <div class="crit-indicator" id="critIndicator">⚡ CRÍTICO</div>
+      <button class="btn btn-dark" style="padding:5px 8px;font-size:9px;" id="btnPause" onclick="togglePause()">⏸️</button>
+    </div>
+
+    <div class="word-stage">
+      <div class="word-card" id="wordCard">
+        <button class="tts-btn" id="btnWordTTS" title="Escuchar pronunciación francesa" onclick="speakCurrentWord()">🗣️</button>
+        <div class="word-tag" id="wordTag">saludo · A1</div>
+        <div class="word-main" id="wordMain">bonjour</div>
+        <div class="word-dir-badge" id="wordDirBadge">Escribe en ESPAÑOL</div>
+      </div>
+    </div>
+
+    <div class="portrait-widget">
+      <div class="pmd-portrait-frame" id="portraitFrame"><img id="battlePortrait" class="pixel-art" alt="Pokémon"></div>
+      <div class="portrait-tag">SALVAJE</div>
+    </div>
+
+    <div class="buddy-widget" id="buddyWidget" onclick="pokeBuddy()">
+      <div class="buddy-bubble" id="buddyBubble">Allons-y ! 💪</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+        <div class="buddy-frame" id="buddyFrame"><img id="buddyPortrait" class="pixel-art" alt="Compañero"></div>
+        <div class="portrait-tag" id="buddyNameTag">🐾 PIKACHU</div>
+      </div>
+    </div>
+
+    <div class="pokemon-stage">
+      <div class="sprite-holder" id="spriteHolder">
+        <div class="ground-shadow"></div>
+        <canvas id="spriteCanvas" width="128" height="128"></canvas>
+        <img id="spriteFallbackImg" class="pixel-art" alt="Pokémon">
+      </div>
+      <div class="poke-plate">
+        <span class="poke-name" id="pokeName">???</span>
+        <div class="mastery-pips" id="masteryPips"></div>
+      </div>
+    </div>
+
+    <div class="thrown-ball ball-style" id="thrownBall"></div>
+  </section>
+
+  <section class="pmd-box command-panel">
+    <div class="dialogue-row">
+      <div class="dialogue-text" id="dialogueText">¡Un Pokémon salvaje apareció! Toca para escribir y capturarlo.</div>
+      <div style="display:flex;gap:6px;" id="cmdActionBtns">
+        <button class="btn btn-blue mob-close-kb" id="btnMobFuri" onclick="toggleHintTag()">🏷️</button>
+        <button class="btn btn-primary" style="font-size:9px;padding:6px 8px;" onclick="useProgressiveHint()">💡 PISTA</button>
+        <button class="btn btn-green" style="font-size:9px;padding:6px 8px;" onclick="forceNewWord()">✨ NUEVO</button>
+        <button class="btn btn-dark" style="font-size:9px;padding:6px 8px;" onclick="skipEncounter()">💨 SALTAR</button>
+        <button class="btn btn-red mob-close-kb" id="btnMobCloseKb" onclick="exitMobileTyping()">⬇️</button>
+      </div>
+    </div>
+
+    <div class="input-row">
+      <div class="answer-wrap">
+        <input type="text" id="answerInput" autocomplete="off" spellcheck="false" placeholder="Escribe la traducción en español y pulsa ENTER...">
+      </div>
+      <button class="btn btn-primary" style="font-size:11px;padding:10px 16px;" onclick="submitAnswer()">🔴 CAPTURAR</button>
+    </div>
+
+    <!-- Barra de caracteres especiales franceses (visible en modo ES -> FR) -->
+    <div class="accent-bar" id="accentBar">
+      <span style="font-size:16px;color:var(--text-muted);">Acentos FR:</span>
+      <button class="acc-key" data-ch="é">é</button><button class="acc-key" data-ch="è">è</button>
+      <button class="acc-key" data-ch="ê">ê</button><button class="acc-key" data-ch="ë">ë</button>
+      <button class="acc-key" data-ch="à">à</button><button class="acc-key" data-ch="â">â</button>
+      <button class="acc-key" data-ch="ç">ç</button><button class="acc-key" data-ch="î">î</button>
+      <button class="acc-key" data-ch="ô">ô</button><button class="acc-key" data-ch="ù">ù</button>
+      <button class="acc-key" data-ch="û">û</button><button class="acc-key" data-ch="œ">œ</button>
+    </div>
+
+    <div class="controls-footer">
+      <div>💡 <strong>ENTER</strong>: Enviar | <strong>TAB</strong>: Pista gramatical | ⏱️ El tiempo solo corre al escribir</div>
+      <div id="poolStatus">En práctica: 4 | Descubiertas: 0/20</div>
+    </div>
+  </section>
+</main>
+
+<footer class="credits">
+  Sprites por <a href="https://sprites.pmdcollab.org/" target="_blank" rel="noopener">PMDCollab</a> (CC BY-NC 4.0) · Vocabulario CEFR A1–C2 por <a href="https://github.com/Gamezxz/flashcard" target="_blank" rel="noopener">Oxford/CEFR Open Flashcard</a> · Pokémon © Nintendo / GAME FREAK.
+</footer>
+
+<!-- MODAL 1: DISCOVERY -->
+<div class="modal-backdrop" id="discoveryModal">
+  <div class="pmd-box-gold modal-card compact">
+    <div class="modal-header">
+      <div class="modal-title">✨ ¡NUEVA PALABRA DESCUBIERTA!</div>
+      <span style="font-family:var(--font-pixel);font-size:10px;background:var(--accent-purple);color:#160524;padding:5px 10px;border-radius:4px;" id="discLevelBadge">NV. 1</span>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:8px 0;">
+        <div class="pmd-portrait-frame" style="width:90px;height:90px;"><img id="discPortrait" class="pixel-art silhouette" alt="Pokémon"></div>
+        <div style="background:#101626;border:4px solid var(--accent-yellow);border-radius:8px;padding:12px 22px;min-width:210px;">
+          <div style="font-family:var(--font-word);font-weight:800;font-size:34px;color:#fff;" id="discFr">bonjour</div>
+          <div style="font-size:18px;color:var(--accent-blue);margin-top:4px;" id="discTag">saludo · A1</div>
+          <button class="btn btn-blue" style="margin-top:8px;" onclick="speakCurrentWord()">🗣️ ESCUCHAR EN FRANCÉS</button>
+        </div>
+      </div>
+      <div style="font-family:var(--font-pixel);font-size:14px;color:var(--accent-green);margin:10px 0 4px;" id="discEs">HOLA, BUENOS DÍAS</div>
+      <div style="font-size:19px;color:var(--text-muted);margin-bottom:12px;" id="discExtra"></div>
+      <div style="font-size:18px;background:#12182b;padding:10px;border-radius:6px;border:2px solid #3c4b75;margin-bottom:12px;">
+        Añadida a tu <strong>Lexi-Dex</strong> con <strong id="discPokeName">#0001 ???</strong>.<br>
+        ¡Aciértala <strong>5 veces</strong> para revelar su silueta y capturarlo!
+      </div>
+      <button class="btn btn-green" style="font-size:11px;padding:12px 24px;" id="btnDiscConfirm" onclick="closeDiscoveryModal()">¡ENTENDIDO! ¡A CAPTURAR! (ENTER)</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: LEVELS -->
+<div class="modal-backdrop" id="levelsModal">
+  <div class="pmd-box modal-card">
+    <div class="modal-header">
+      <div class="modal-title">🗺️ 18 NIVELES PROGRESIVOS (CEFR A1 → C2)</div>
+      <button class="btn btn-red" onclick="closeModal('levelsModal')">✖ CERRAR</button>
+    </div>
+    <div class="modal-body">
+      <div class="levels-tabs">
+        <button class="btn btn-blue" onclick="renderLevelsGrid('normal')">🌿 NIVELES 1–9 (A1 → B2)</button>
+        <button class="btn btn-primary" onclick="renderLevelsGrid('shiny')">✨ NIVELES 10–18 (SHINY ★ · B2 → C2)</button>
+      </div>
+      <div class="levels-grid" id="levelsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: LEXI-DEX -->
+<div class="modal-backdrop" id="dexModal">
+  <div class="pmd-box modal-card">
+    <div class="modal-header">
+      <div class="modal-title" id="dexModalTitle">📖 LEXI-DEX FRANCÉS</div>
+      <button class="btn btn-red" onclick="closeModal('dexModal')">✖ CERRAR</button>
+    </div>
+    <div class="modal-body">
+      <div class="dex-detail-box" id="dexDetailBox"></div>
+      <div class="dex-filters">
+        <select id="dexLevelFilter" onchange="renderDex()"></select>
+        <select id="dexStatusFilter" onchange="renderDex()">
+          <option value="all">Todas</option>
+          <option value="captured">Capturadas (5/5)</option>
+          <option value="progress">En progreso (1–4)</option>
+          <option value="seen">Avistadas (0/5)</option>
+          <option value="unseen">Sin descubrir</option>
+        </select>
+        <input type="text" id="dexSearch" placeholder="Buscar en francés, español o Pokémon..." oninput="renderDex()" style="flex:1;min-width:170px;">
+      </div>
+      <div class="dex-grid" id="dexGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: SHOP -->
+<div class="modal-backdrop" id="shopModal">
+  <div class="pmd-box modal-card">
+    <div class="modal-header">
+      <div class="modal-title">🎨 ARMARIO Y TIENDA · 🪙 <span id="shopCoinsLabel">0</span></div>
+      <button class="btn btn-red" onclick="closeModal('shopModal')">✖ CERRAR</button>
+    </div>
+    <div class="modal-body">
+      <div class="levels-tabs">
+        <button class="btn btn-red" id="shopTabBalls" onclick="renderShopTab('balls')">🔴 BALLS (16)</button>
+        <button class="btn btn-blue" id="shopTabThemes" onclick="renderShopTab('themes')">🖼️ TEMAS (14)</button>
+        <button class="btn btn-purple" id="shopTabParticles" onclick="renderShopTab('particles')">✨ FX (11)</button>
+        <button class="btn btn-primary" id="shopTabAuras" onclick="renderShopTab('auras')">👑 AURAS (9)</button>
+        <button class="btn btn-dark" id="shopTabTitles" onclick="renderShopTab('titles')">🎖️ TÍTULOS (7)</button>
+        <button class="btn btn-green" id="shopTabBuddy" onclick="renderShopTab('buddy')">🐾 COMPAÑERO</button>
+      </div>
+      <div id="shopTabHint" style="font-size:18px;color:var(--text-muted);margin-bottom:12px;"></div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5: SETTINGS -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="pmd-box modal-card compact">
+    <div class="modal-header">
+      <div class="modal-title">⚙️ AJUSTES Y GUARDADO</div>
+      <button class="btn btn-red" onclick="closeModal('settingsModal')">✖ CERRAR</button>
+    </div>
+    <div class="modal-body" id="settingsModalBody">
+      <div class="setting-row">
+        <div><strong>🗣️ Auto-pronunciación francesa (TTS)</strong><br><small style="color:var(--text-muted)">Lee en francés automáticamente cada palabra</small></div>
+        <button class="btn btn-toggle active" id="btnSetAutoSpeak" onclick="toggleSetting('autoSpeak')">ON</button>
+      </div>
+      <div class="setting-row">
+        <div><strong>🔤 Exigir acentos exactos en francés</strong><br><small style="color:var(--text-muted)">En OFF acepta "ecole" o "école" por igual</small></div>
+        <button class="btn btn-toggle inactive" id="btnSetStrictAcc" onclick="toggleSetting('strictAccents')">OFF</button>
+      </div>
+      <div class="setting-row">
+        <div><strong>⏱️ Tiempo por captura</strong><br><small style="color:var(--text-muted)">Solo avanza mientras estás escribiendo</small></div>
+        <select id="setTimer" onchange="updateTimerSetting()">
+          <option value="20">Relajado (20s)</option>
+          <option value="12" selected>Normal (12s)</option>
+          <option value="8">Rápido (8s)</option>
+          <option value="0">Modo Zen (Sin tiempo)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><strong>🌑 Siluetas hasta 5/5 capturas</strong></div>
+        <button class="btn btn-toggle active" id="btnSetSilhouette" onclick="toggleSetting('silhouetteUntil5')">ON</button>
+      </div>
+      <div class="setting-row">
+        <div><strong>📚 Diccionario CEFR A1–C2 (+8.000)</strong><br><small id="dictCacheInfo" style="color:var(--text-muted)">Comprobando...</small></div>
+        <button class="btn btn-blue" onclick="hydrateFullFrenchDict(true)">🔄 RECARGAR</button>
+      </div>
+      <div class="setting-row">
+        <div><strong>💾 Copias de seguridad (.json)</strong></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-blue" onclick="exportSave()">⬇️ EXPORTAR</button>
+          <button class="btn btn-green" onclick="document.getElementById('importSaveFile').click()">⬆️ IMPORTAR</button>
+          <input type="file" id="importSaveFile" accept=".json" style="display:none" onchange="importSave(event)">
+        </div>
+      </div>
+      <div class="setting-row" style="border-bottom:none;">
+        <div><strong style="color:var(--accent-red)">🗑️ Reiniciar partida</strong></div>
+        <button class="btn btn-red" onclick="resetSave()">REINICIAR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   1. 18 LEVELS (CEFR A1 -> C2 · GEN 1-9 NORMAL + GEN 1-9 SHINY)
+   ========================================================================= */
+const LEVEL_META = [
+  { id:1,  gen:1, shiny:false, region:"Kanto",   cefr:"A1", jlpt:"CEFR A1 Básico",     desc:"Saludos, números y esencia",        biome:"kanto",  dexRange:[1,151] },
+  { id:2,  gen:2, shiny:false, region:"Johto",   cefr:"A1", jlpt:"CEFR A1 Completo",   desc:"Casa, comida, familia y días",      biome:"johto",  dexRange:[152,251] },
+  { id:3,  gen:3, shiny:false, region:"Hoenn",   cefr:"A2", jlpt:"CEFR A2 Inicial",    desc:"Verbos clave, cuerpo y animales",   biome:"hoenn",  dexRange:[252,386] },
+  { id:4,  gen:4, shiny:false, region:"Sinnoh",  cefr:"A2", jlpt:"CEFR A2 Medio",      desc:"Ciudad, clima, viajes y compras",   biome:"sinnoh", dexRange:[387,493] },
+  { id:5,  gen:5, shiny:false, region:"Teselia", cefr:"A2", jlpt:"CEFR A2 Completo",   desc:"Trabajo, escuela, ocio y tiempo",   biome:"unova",  dexRange:[494,649] },
+  { id:6,  gen:6, shiny:false, region:"Kalos",   cefr:"B1", jlpt:"CEFR B1 Inicial",    desc:"Emociones, salud y relaciones",     biome:"kalos",  dexRange:[650,721] },
+  { id:7,  gen:7, shiny:false, region:"Alola",   cefr:"B1", jlpt:"CEFR B1 Medio",      desc:"Naturaleza, medios y tecnología",   biome:"alola",  dexRange:[722,809] },
+  { id:8,  gen:8, shiny:false, region:"Galar",   cefr:"B1", jlpt:"CEFR B1 Completo",   desc:"Opiniones, conectores y cultura",   biome:"galar",  dexRange:[810,905] },
+  { id:9,  gen:9, shiny:false, region:"Paldea",  cefr:"B2", jlpt:"CEFR B2 Inicial",    desc:"Economía, política y debate",       biome:"paldea", dexRange:[906,1025] },
+  { id:10, gen:1, shiny:true,  region:"Kanto ★", cefr:"B2", jlpt:"CEFR B2 Medio ★",    desc:"Verbos avanzados y matices",        biome:"kanto",  dexRange:[1,151] },
+  { id:11, gen:2, shiny:true,  region:"Johto ★", cefr:"B2", jlpt:"CEFR B2 Completo ★", desc:"Psicología, derecho y argumentos",  biome:"johto",  dexRange:[152,251] },
+  { id:12, gen:3, shiny:true,  region:"Hoenn ★", cefr:"C1", jlpt:"CEFR C1 Inicial ★",  desc:"Léxico abstracto y literario",      biome:"hoenn",  dexRange:[252,386] },
+  { id:13, gen:4, shiny:true,  region:"Sinnoh ★",cefr:"C1", jlpt:"CEFR C1 Medio ★",    desc:"Ciencia, filosofía y precisión",    biome:"sinnoh", dexRange:[387,493] },
+  { id:14, gen:5, shiny:true,  region:"Teselia ★",cefr:"C1",jlpt:"CEFR C1 Completo ★", desc:"Registro formal, prensa y ensayo",  biome:"unova",  dexRange:[494,649] },
+  { id:15, gen:6, shiny:true,  region:"Kalos ★", cefr:"C2", jlpt:"CEFR C2 Inicial ★",  desc:"Arte, estética y sutilezas",        biome:"kalos",  dexRange:[650,721] },
+  { id:16, gen:7, shiny:true,  region:"Alola ★", cefr:"C2", jlpt:"CEFR C2 Modismos ★", desc:"Expresiones idiomáticas I",         biome:"alola",  dexRange:[722,809] },
+  { id:17, gen:8, shiny:true,  region:"Galar ★", cefr:"C2", jlpt:"CEFR C2 Avanzado ★", desc:"Expresiones y conectores élite",    biome:"galar",  dexRange:[810,905] },
+  { id:18, gen:9, shiny:true,  region:"Paldea ★",cefr:"C2", jlpt:"Maestro C2 ★",       desc:"Léxico culto y proverbios",         biome:"paldea", dexRange:[906,1025] }
+];
+
+// 360 PALABRAS Y EXPRESIONES FRANCESAS ESENCIALES INTEGRADAS (20 por nivel · arranque instantáneo 0ms)
+// Formato: "dex|Pokemon|frances|tipo_o_genero|espanol_sinonimos"
+const RAW_FRENCH = {
+  1: [
+    "25|Pikachu|bonjour|saludo|hola,buenos dias","1|Bulbasaur|merci|cortesia|gracias","4|Charmander|salut|saludo|hola,adios","7|Squirtle|oui|adv.|si",
+    "10|Caterpie|non|adv.|no","16|Pidgey|au revoir|despedida|adios,hasta luego","35|Clefairy|s'il vous plaît|cortesia|por favor","39|Jigglypuff|pardon|cortesia|perdon,disculpa",
+    "52|Meowth|un|num.|uno,un","54|Psyduck|deux|num.|dos","58|Growlithe|trois|num.|tres","63|Abra|quatre|num.|cuatro",
+    "66|Machop|cinq|num.|cinco","74|Geodude|dix|num.|diez","92|Gastly|être|verbo|ser,estar","94|Gengar|avoir|verbo|tener,haber",
+    "129|Magikarp|l'eau|sust. f.|agua","133|Eevee|le soleil|sust. m.|sol","143|Snorlax|la nuit|sust. f.|noche","149|Dragonite|le jour|sust. m.|dia"
+  ],
+  2: [
+    "152|Chikorita|la maison|sust. f.|casa,hogar","155|Cyndaquil|la famille|sust. f.|familia","158|Totodile|le père|sust. m.|padre,papa","161|Sentret|la mère|sust. f.|madre,mama",
+    "163|Hoothoot|le frère|sust. m.|hermano","172|Pichu|la sœur|sust. f.|hermana","175|Togepi|l'ami|sust. m.|amigo","179|Mareep|le pain|sust. m.|pan",
+    "183|Marill|le fromage|sust. m.|queso","190|Aipom|la pomme|sust. f.|manzana","194|Wooper|le lait|sust. m.|leche","196|Espeon|le matin|sust. m.|manana",
+    "197|Umbreon|le soir|sust. m.|tarde,noche","199|Slowking|aujourd'hui|adv.|hoy","212|Scizor|demain|adv.|manana","215|Sneasel|hier|adv.|ayer",
+    "225|Delibird|rouge|adj.|rojo","246|Larvitar|bleu|adj.|azul","249|Lugia|blanc|adj.|blanco","250|Ho-Oh|noir|adj.|negro"
+  ],
+  3: [
+    "252|Treecko|aller|verbo|ir","255|Torchic|faire|verbo|hacer","258|Mudkip|manger|verbo|comer","260|Swampert|boire|verbo|beber,tomar",
+    "261|Poochyena|le chien|sust. m.|perro","300|Skitty|le chat|sust. m.|gato","276|Taillow|l'oiseau|sust. m.|pajaro,ave","349|Feebas|le poisson|sust. m.|pez,pescado",
+    "280|Ralts|parler|verbo|hablar","282|Gardevoir|écouter|verbo|escuchar","302|Sableye|voir|verbo|ver","350|Milotic|écrire|verbo|escribir",
+    "359|Absol|lire|verbo|leer","287|Slakoth|dormir|verbo|dormir","304|Aron|la tête|sust. f.|cabeza","311|Plusle|la main|sust. f.|mano",
+    "312|Minun|le cœur|sust. m.|corazon","333|Swablu|les yeux|sust. m.|ojos","373|Salamence|grand|adj.|grande","384|Rayquaza|petit|adj.|pequeno"
+  ],
+  4: [
+    "387|Turtwig|la ville|sust. f.|ciudad","390|Chimchar|la rue|sust. f.|calle","393|Piplup|la gare|sust. f.|estacion","395|Empoleon|la mer|sust. f.|mar",
+    "398|Staraptor|le vent|sust. m.|viento","403|Shinx|la lumière|sust. f.|luz","425|Drifloon|le nuage|sust. m.|nube","471|Glaceon|la neige|sust. f.|nieve",
+    "468|Togekiss|la pluie|sust. f.|lluvia","406|Budew|le printemps|sust. m.|primavera","420|Cherubi|l'été|sust. m.|verano","427|Buneary|l'automne|sust. m.|otono",
+    "478|Froslass|l'hiver|sust. m.|invierno","417|Pachirisu|le train|sust. m.|tren","418|Buizel|la voiture|sust. f.|coche,auto","445|Garchomp|l'avion|sust. m.|avion",
+    "448|Lucario|acheter|verbo|comprar","461|Weavile|cher|adj.|caro,querido","483|Dialga|le temps|sust. m.|tiempo,clima","492|Shaymin|le voyage|sust. m.|viaje"
+  ],
+  5: [
+    "494|Victini|travailler|verbo|trabajar","495|Snivy|l'école|sust. f.|escuela,colegio","498|Tepig|courir|verbo|correr","501|Oshawott|nager|verbo|nadar",
+    "506|Lillipup|marcher|verbo|caminar,andar","517|Munna|penser|verbo|pensar","531|Audino|attendre|verbo|esperar","540|Sewaddle|apprendre|verbo|aprender",
+    "546|Cottonee|jouer|verbo|jugar,tocar","547|Whimsicott|chanter|verbo|cantar","570|Zorua|savoir|verbo|saber","571|Zoroark|comprendre|verbo|entender,comprender",
+    "577|Solosis|se souvenir|verbo|recordar,acordarse","607|Litwick|oublier|verbo|olvidar","610|Axew|le livre|sust. m.|libro","613|Cubchoo|toujours|adv.|siempre",
+    "624|Pawniard|jamais|adv.|nunca,jamas","635|Hydreigon|souvent|adv.|a menudo,frecuentemente","637|Volcarona|parfois|adv.|a veces","643|Reshiram|maintenant|adv.|ahora"
+  ],
+  6: [
+    "650|Chespin|heureux|adj.|feliz,contento","653|Fennekin|triste|adj.|triste","656|Froakie|la peur|sust. f.|miedo","658|Greninja|la colère|sust. f.|enfado,ira,rabia",
+    "666|Vivillon|la beauté|sust. f.|belleza","669|Flabebe|l'amour|sust. m.|amor","674|Pancham|la santé|sust. f.|salud","677|Espurr|le médecin|sust. m.|medico,doctor",
+    "679|Honedge|la douleur|sust. f.|dolor","684|Swirlix|le rêve|sust. m.|sueno","694|Helioptile|l'espoir|sust. m.|esperanza","700|Sylveon|gentil|adj.|amable,simpatico",
+    "701|Hawlucha|fort|adj.|fuerte","704|Goomy|faible|adj.|debil","706|Goodra|la confiance|sust. f.|confianza","707|Klefki|la clé|sust. f.|llave,clave",
+    "708|Phantump|le souvenir|sust. m.|recuerdo","716|Xerneas|la vie|sust. f.|vida","717|Yveltal|la mort|sust. f.|muerte","719|Diancie|la vérité|sust. f.|verdad"
+  ],
+  7: [
+    "722|Rowlet|la forêt|sust. f.|bosque","725|Litten|le feu|sust. m.|fuego","728|Popplio|la vague|sust. f.|ola","730|Primarina|la chanson|sust. f.|cancion",
+    "738|Vikavolt|l'ordinateur|sust. m.|ordenador,computadora","743|Ribombee|l'écran|sust. m.|pantalla","744|Rockruff|le réseau|sust. m.|red","745|Lycanroc|le journal|sust. m.|periodico,diario",
+    "753|Fomantis|l'environnement|sust. m.|medio ambiente,entorno","755|Morelull|la planète|sust. f.|planeta","763|Tsareena|la mode|sust. f.|moda","764|Comfey|l'île|sust. f.|isla",
+    "777|Togedemaru|le message|sust. m.|mensaje","778|Mimikyu|le secret|sust. m.|secreto","785|Tapu Koko|l'énergie|sust. f.|energia","791|Solgaleo|l'étoile|sust. f.|estrella",
+    "792|Lunala|la lune|sust. f.|luna","800|Necrozma|l'ombre|sust. f.|sombra","807|Zeraora|la vitesse|sust. f.|velocidad","808|Meltan|le métal|sust. m.|metal"
+  ],
+  8: [
+    "810|Grookey|cependant|conector|sin embargo,no obstante","813|Scorbunny|donc|conector|por lo tanto,asi que,entonces","816|Sobble|pourtant|conector|sin embargo,aun asi","823|Corviknight|malgré|prep.|a pesar de",
+    "831|Wooloo|d'accord|expr.|de acuerdo,vale","835|Yamper|l'avis|sust. m.|opinion,parecer","840|Applin|le choix|sust. m.|eleccion,opcion","849|Toxtricity|la liberté|sust. f.|libertad",
+    "856|Hatenna|la pensée|sust. f.|pensamiento","861|Grimmsnarl|le doute|sust. m.|duda","865|Sirfetch'd|le courage|sust. m.|valor,valentia,coraje","869|Alcremie|la coutume|sust. f.|costumbre",
+    "873|Frosmoth|la paix|sust. f.|paz","877|Morpeko|l'habitude|sust. f.|habito,costumbre","884|Duraludon|la preuve|sust. f.|prueba,evidencia","887|Dragapult|la réussite|sust. f.|exito",
+    "888|Zacian|l'échec|sust. m.|fracaso","889|Zamazenta|protéger|verbo|proteger","890|Eternatus|le danger|sust. m.|peligro","901|Ursaluna|la sagesse|sust. f.|sabiduria"
+  ],
+  9: [
+    "906|Sprigatito|l'économie|sust. f.|economia","909|Fuecoco|le commerce|sust. m.|comercio","912|Quaxly|l'entreprise|sust. f.|empresa","921|Pawmi|le salaire|sust. m.|salario,sueldo",
+    "926|Fidough|l'impôt|sust. m.|impuesto","932|Nacli|la valeur|sust. f.|valor","935|Charcadet|le combat|sust. m.|combate,lucha","936|Armarouge|la loi|sust. f.|ley",
+    "937|Ceruledge|la victoire|sust. f.|victoria","957|Tinkatink|le métier|sust. m.|oficio,profesion","959|Tinkaton|le conflit|sust. m.|conflicto","964|Palafin|la justice|sust. f.|justicia",
+    "967|Cyclizar|le progrès|sust. m.|progreso","971|Greavard|le devoir|sust. m.|deber,obligacion","979|Annihilape|le droit|sust. m.|derecho","983|Kingambit|le pouvoir|sust. m.|poder",
+    "999|Gimmighoul|la richesse|sust. f.|riqueza","1000|Gholdengo|la dépense|sust. f.|gasto","1007|Koraidon|l'histoire|sust. f.|historia","1008|Miraidon|l'avenir|sust. m.|futuro,porvenir"
+  ],
+  10: [
+    "4|Charmander|atteindre|verbo|alcanzar,lograr","6|Charizard|surmonter|verbo|superar","7|Squirtle|s'adapter|verbo|adaptarse","9|Blastoise|déclencher|verbo|desencadenar,provocar",
+    "25|Pikachu|éblouir|verbo|deslumbrar","38|Ninetales|envoûter|verbo|hechizar,cautivar","65|Alakazam|deviner|verbo|adivinar","68|Machamp|soulever|verbo|levantar",
+    "94|Gengar|hanter|verbo|atormentar,rondar","130|Gyarados|ravager|verbo|devastar,arrasar","131|Lapras|apaiser|verbo|calmar,apaciguar","143|Snorlax|somnoler|verbo|dormitar",
+    "149|Dragonite|planer|verbo|planear,flotar","1|Bulbasaur|s'épanouir|verbo|florecer,realizarse","12|Butterfree|voltiger|verbo|revolotear","18|Pidgeot|survoler|verbo|sobrevolar",
+    "59|Arcanine|bondir|verbo|saltar,brincar","74|Geodude|s'effondrer|verbo|derrumbarse,colapsar","104|Cubone|regretter|verbo|lamentar,arrepentirse","133|Eevee|évoluer|verbo|evolucionar"
+  ],
+  11: [
+    "157|Typhlosion|l'argument|sust. m.|argumento","160|Feraligatr|le procès|sust. m.|juicio,proceso","196|Espeon|l'intuition|sust. f.|intuicion","197|Umbreon|la méfiance|sust. f.|desconfianza",
+    "199|Slowking|le raisonnement|sust. m.|razonamiento","200|Misdreavus|l'angoisse|sust. f.|angustia","208|Steelix|la contrainte|sust. f.|restriccion,obligacion","212|Scizor|trancher|verbo|zanjar,cortar",
+    "214|Heracross|persévérer|verbo|perseverar","227|Skarmory|l'enjeu|sust. m.|desafio,lo que esta en juego","229|Houndoom|la menace|sust. f.|amenaza","248|Tyranitar|le témoignage|sust. m.|testimonio",
+    "249|Lugia|la sérénité|sust. f.|serenidad","250|Ho-Oh|la renaissance|sust. f.|renacimiento","251|Celebi|le destin|sust. m.|destino","181|Ampharos|le repère|sust. m.|punto de referencia",
+    "176|Togetic|la bienveillance|sust. f.|benevolencia,bondad","186|Politoed|l'harmonie|sust. f.|armonia","202|Wobbuffet|la réplique|sust. f.|replica,respuesta","215|Sneasel|la ruse|sust. f.|astucia,engano"
+  ],
+  12: [
+    "254|Sceptile|éphémère|adj.|efimero","257|Blaziken|ardent|adj.|ardiente,apasionado","260|Swampert|inébranlable|adj.|inquebrantable","282|Gardevoir|dévoué|adj.|devoto,entregado",
+    "302|Sableye|insaisissable|adj.|inalcanzable,escurridizo","306|Aggron|imposant|adj.|imponente","330|Flygon|l'horizon|sust. m.|horizonte","334|Altaria|cotonneux|adj.|algodonoso,suave",
+    "350|Milotic|éblouissant|adj.|deslumbrante","359|Absol|le présage|sust. m.|presagio,augurio","373|Salamence|l'ambition|sust. f.|ambicion","376|Metagross|la rigueur|sust. f.|rigor",
+    "382|Kyogre|l'abîme|sust. m.|abismo","383|Groudon|le séisme|sust. m.|terremoto,sismo","384|Rayquaza|l'apogée|sust. m.|apogeo,cumbre","315|Roselia|l'épine|sust. f.|espina",
+    "353|Shuppet|la rancune|sust. f.|rencor","355|Duskull|le trépas|sust. m.|fallecimiento,muerte","363|Spheal|espiègle|adj.|travieso,picaro","371|Bagon|l'audace|sust. f.|audacia,osadia"
+  ],
+  13: [
+    "389|Torterra|le paradigme|sust. m.|paradigma","392|Infernape|la fougue|sust. f.|impetu,ardor","395|Empoleon|la souveraineté|sust. f.|soberania","405|Luxray|perspicace|adj.|perspicaz",
+    "407|Roserade|subtil|adj.|sutil","429|Mismagius|l'incantation|sust. f.|conjuro,hechizo","430|Honchkrow|l'hégémonie|sust. f.|hegemonia","445|Garchomp|implacable|adj.|implacable",
+    "448|Lucario|la lucidité|sust. f.|lucidez","461|Weavile|furtif|adj.|furtivo,sigiloso","468|Togekiss|l'altruisme|sust. m.|altruismo","475|Gallade|la droiture|sust. f.|rectitud,integridad",
+    "478|Froslass|glacial|adj.|glacial,helado","479|Rotom|l'algorithme|sust. m.|algoritmo","483|Dialga|la chronologie|sust. f.|cronologia","484|Palkia|la dimension|sust. f.|dimension",
+    "487|Giratina|le néant|sust. m.|nada,vacio","491|Darkrai|le cauchemar|sust. m.|pesadilla","492|Shaymin|la gratitude|sust. f.|gratitud","493|Arceus|l'omniscience|sust. f.|omnisciencia"
+  ],
+  14: [
+    "494|Victini|néanmoins|conector|no obstante,sin embargo","497|Serperior|outre|prep.|ademas de","500|Emboar|davantage|adv.|mas,aun mas","503|Samurott|dorénavant|adv.|de ahora en adelante",
+    "530|Excadrill|par conséquent|conector|por consiguiente","547|Whimsicott|quoique|conj.|aunque","549|Lilligant|auparavant|adv.|anteriormente,antes","553|Krookodile|en revanche|conector|en cambio,por el contrario",
+    "571|Zoroark|l'illusion|sust. f.|ilusion,espejismo","609|Chandelure|lugubre|adj.|lugubre,tenebroso","612|Haxorus|redoutable|adj.|temible,formidable","635|Hydreigon|acharné|adj.|encarnizado,feroz",
+    "637|Volcarona|incandescent|adj.|incandescente","643|Reshiram|inéluctable|adj.|ineludible,inevitable","531|Audino|l'empathie|sust. f.|empatia","572|Minccino|méticuleux|adj.|meticuloso",
+    "585|Deerling|cyclique|adj.|ciclico","587|Emolga|agile|adj.|agil","595|Joltik|infime|adj.|infimo,diminuto","624|Pawniard|acéré|adj.|afilado,cortante"
+  ],
+  15: [
+    "655|Delphox|la clairvoyance|sust. f.|clarividencia","658|Greninja|la furtivité|sust. f.|sigilo","663|Talonflame|la fulgurance|sust. f.|fulgor,rapidez","666|Vivillon|chatoyant|adj.|tornasolado,brillante",
+    "678|Meowstic|énigmatique|adj.|enigmatico","681|Aegislash|le blason|sust. m.|escudo,blason","700|Sylveon|la grâce|sust. f.|gracia,elegancia","703|Carbink|scintillant|adj.|centelleante,brillante",
+    "706|Goodra|bienveillant|adj.|benevolo,bondadoso","715|Noivern|la résonance|sust. f.|resonancia","716|Xerneas|la plénitude|sust. f.|plenitud","717|Yveltal|l'anéantissement|sust. m.|aniquilacion",
+    "718|Zygarde|l'équilibre|sust. m.|equilibrio","719|Diancie|la splendeur|sust. f.|esplendor","720|Hoopa|le sortilège|sust. m.|sortilegio,hechizo","721|Volcanion|la vapeur|sust. f.|vapor",
+    "652|Chesnaught|le rempart|sust. m.|muralla,baluarte","667|Litleo|la fierté|sust. f.|orgullo","698|Amaura|l'aurore|sust. f.|aurora","710|Pumpkaboo|le crépuscule|sust. m.|crepusculo"
+  ],
+  16: [
+    "724|Decidueye|avoir le cafard|modismo|estar deprimido,tener bajon","727|Incineroar|mettre son grain de sel|modismo|meter baza,opinar sin permiso","730|Primarina|tomber dans les pommes|modismo|desmayarse","743|Ribombee|avoir la pêche|modismo|estar con energia,estar genial",
+    "745|Lycanroc|poser un lapin|modismo|dar planton","747|Mareanie|coûter les yeux de la tête|modismo|costar un ojo de la cara","759|Stufful|avoir un coup de foudre|modismo|amor a primera vista,flechazo","763|Tsareena|prendre la mouche|modismo|ofenderse rapido,enfadarse",
+    "768|Golisopod|prendre ses jambes à son cou|modismo|salir corriendo,huir","771|Pyukumuku|ne pas être dans son assiette|modismo|no encontrarse bien","775|Komala|dormir sur ses deux oreilles|modismo|dormir tranquilo","778|Mimikyu|donner sa langue au chat|modismo|rendirse,darse por vencido",
+    "784|Kommo-o|casser les pieds|modismo|dar la lata,molestar","785|Tapu Koko|faire d'une pierre deux coups|modismo|matar dos pajaros de un tiro","791|Solgaleo|voir la vie en rose|modismo|ver la vida de color de rosa","792|Lunala|être dans la lune|modismo|estar en las nubes,distraido",
+    "800|Necrozma|tourner autour du pot|modismo|irse por las ramas,dar rodeos","802|Marshadow|filer à l'anglaise|modismo|irse a la francesa","807|Zeraora|en un clin d'œil|modismo|en un abrir y cerrar de ojos","808|Meltan|mettre les points sur les i|modismo|poner los puntos sobre las ies"
+  ],
+  17: [
+    "812|Rillaboom|à brûle-pourpoint|locución|a quemarropa,de golpe","815|Cinderace|au fur et à mesure|locución|a medida que,poco a poco","818|Inteleon|à l'insu de|locución|a espaldas de,sin saberlo","823|Corviknight|quoi qu'il en soit|locución|sea como sea",
+    "849|Toxtricity|à tout prix|locución|a toda costa","858|Hatterene|d'autant plus que|locución|tanto mas cuanto que","861|Grimmsnarl|en dépit de|locución|a pesar de","865|Sirfetch'd|faire preuve de|locución|dar muestras de,demostrar",
+    "869|Alcremie|à merveille|locución|a las mil maravillas","873|Frosmoth|de surcroît|locución|por añadidura,ademas","884|Duraludon|en l'occurrence|locución|en este caso","887|Dragapult|à la volée|locución|al vuelo,sobre la marcha",
+    "888|Zacian|tenir tête à|locución|hacer frente a","889|Zamazenta|venir à bout de|locución|lograr vencer,superar","890|Eternatus|à l'orée de|locución|al borde de,en el umbral de","894|Regieleki|en un tournemain|locución|en un santiamen",
+    "899|Wyrdeer|d'ores et déjà|locución|desde ya,ya mismo","900|Kleavor|à bon escient|locución|con conocimiento de causa","901|Ursaluna|bon gré mal gré|locución|por las buenas o por las malas","905|Enamorus|à cœur joie|locución|a sus anchas,con entusiasmo"
+  ],
+  18: [
+    "908|Meowscarada|la quintessence|sust. f.|quintaesencia","911|Skeledirge|l'allégorie|sust. f.|alegoria","914|Quaquaval|la virtuosité|sust. f.|virtuosismo","936|Armarouge|l'abnégation|sust. f.|abnegacion",
+    "937|Ceruledge|la véhémence|sust. f.|vehemencia","959|Tinkaton|l'espièglerie|sust. f.|picardia,travesura","964|Palafin|la magnanimité|sust. f.|magnanimidad","977|Dondozo|la démesure|sust. f.|desmesura,exceso",
+    "979|Annihilape|la transcendance|sust. f.|trascendencia","980|Clodsire|l'insouciance|sust. f.|despreocupacion","983|Kingambit|la prééminence|sust. f.|preeminencia","998|Baxcalibur|l'immuabilité|sust. f.|inmutabilidad",
+    "1000|Gholdengo|la prodigalité|sust. f.|prodigalidad","1006|Iron Valiant|la clairière|sust. f.|claro del bosque","1007|Koraidon|l'aube|sust. f.|alba,amanecer","1008|Miraidon|l'avant-garde|sust. f.|vanguardia",
+    "1017|Ogerpon|la métamorphose|sust. f.|metamorfosis","1024|Terapagos|la résilience|sust. f.|resiliencia","969|Glimmet|l'éclat|sust. m.|brillo,destello","974|Cetoddle|l'immensité|sust. f.|inmensidad"
+  ]
+};
+
+/* =========================================================================
+   2. COSMETICS (16 BALLS, 14 THEMES, 11 PARTICLES, 9 AURAS, 7 TITLES)
+   ========================================================================= */
+const COSMETICS = {
+  balls: [
+    { id:"poke",name:"Poké Ball",price:0,cls:"",desc:"Clásica roja y blanca." },
+    { id:"great",name:"Super Ball",price:150,cls:"ball-great",desc:"Azul con detalles carmesí." },
+    { id:"premier",name:"Honor Ball",price:300,cls:"ball-premier",desc:"Blanca de coleccionista." },
+    { id:"ultra",name:"Ultra Ball",price:350,cls:"ball-ultra",desc:"Negra y dorada." },
+    { id:"love",name:"Amor Ball",price:400,cls:"ball-love",desc:"Rosa pastel." },
+    { id:"dusk",name:"Ocaso Ball",price:500,cls:"ball-dusk",desc:"Verde sombrío nocturno." },
+    { id:"luxury",name:"Lujo Ball",price:650,cls:"ball-luxury",desc:"Negra con anillos de oro." },
+    { id:"master",name:"Master Ball",price:1200,cls:"ball-master",desc:"Legendaria bola púrpura." },
+    { id:"beast",name:"Ente Ball",price:2500,cls:"ball-beast",desc:"Ultraente azul y oro." },
+    { id:"cherish",name:"Gloria Ball",price:4500,cls:"ball-cherish",desc:"Carmesí de evento mítico." },
+    { id:"gs",name:"GS Ball Dorada",price:8000,cls:"ball-gs",desc:"Reliquia dorada de Johto." },
+    { id:"astral",name:"Ball Astral",price:15000,cls:"ball-astral",desc:"Luz prismática divina." },
+    { id:"origin",name:"Ball Origen",price:30000,cls:"ball-origin",desc:"Tiempo y espacio." },
+    { id:"dynamax",name:"Ball Dinamax",price:55000,cls:"ball-dynamax",desc:"Energía gigantesca." },
+    { id:"tera",name:"Ball Teracristal",price:90000,cls:"ball-tera",desc:"Diamante multicolor." },
+    { id:"genesis",name:"Ball Génesis ∞",price:180000,cls:"ball-genesis",desc:"Oro primordial." }
+  ],
+  themes: [
+    { id:"explorer",name:"Explorador Azul",price:0,colors:["#141824","#25304d","#4cc9f0","#ffd166"],desc:"Estilo PMD clásico." },
+    { id:"emerald",name:"Bosque Esmeralda",price:250,colors:["#0c1f18","#1b4332","#52b788","#ffe066"],desc:"Verdes de Hoenn." },
+    { id:"ruby",name:"Volcán Rubí",price:300,colors:["#210e14","#4a1c28","#ff8fa3","#ffb703"],desc:"Tonos volcánicos." },
+    { id:"gameboy",name:"Game Boy Clásico",price:350,colors:["#0f380f","#306230","#8bac0f","#9bbc0f"],desc:"Paleta DMG-01 retro." },
+    { id:"umbreon",name:"Noche Umbreon",price:450,colors:["#0a0c14","#1a1f33","#00f5d4","#ffd166"],desc:"Obsidiana y oro lunar." },
+    { id:"sakura",name:"Sakura Kalos",price:500,colors:["#231326","#45244a","#ff9ebb","#ffe66d"],desc:"París/Kalos rosado." },
+    { id:"arceus",name:"Corona Arceus",price:900,colors:["#191729","#383354","#ffe066","#fff8d6"],desc:"Marfil celestial." },
+    { id:"distortion",name:"Mundo Distorsión",price:2500,colors:["#100817","#2c1438","#ff4d6d","#ffba08"],desc:"Dimensión Giratina." },
+    { id:"terastal",name:"Área Cero Cristal",price:5000,colors:["#071929","#10375c","#72efdd","#ff70a6"],desc:"Cristales Paldea." },
+    { id:"champion",name:"Oro Puro Campeón",price:10000,colors:["#1c1506","#473610","#ffd166","#fff3b0"],desc:"Lujo imperial." },
+    { id:"eternatus",name:"Cosmos Eternatus",price:20000,colors:["#090612","#290d36","#ff006e","#00f5d4"],desc:"Energía Dinamax." },
+    { id:"necrozma",name:"Ultra Necrozma",price:35000,colors:["#07060d","#261e0c","#ffd166","#ffffff"],desc:"Luz cegadora." },
+    { id:"palace",name:"Palacio Versalles",price:75000,colors:["#0d1b2a","#1b3a5c","#90e0ef","#ffd166"],desc:"Zafiro real y oro." },
+    { id:"singularity",name:"Singularidad",price:150000,colors:["#06040f","#211042","#00f5d4","#ffe066"],desc:"Cosmos definitivo." }
+  ],
+  particles: [
+    { id:"stars",name:"Estrellas",price:0,icon:"⭐",desc:"Destellos clásicos." },
+    { id:"sakura",name:"Pétalos",price:250,icon:"🌸",desc:"Pétalos rosados." },
+    { id:"thunder",name:"Rayos Pikachu",price:400,icon:"⚡",desc:"Chispas eléctricas." },
+    { id:"dragon",name:"Llamas Dragón",price:550,icon:"🔥",desc:"Fuego dracónico." },
+    { id:"rainbow",name:"Arcoíris",price:800,icon:"🌈",desc:"Explosión prismática." },
+    { id:"teraburst",name:"Cristal",price:2500,icon:"💎",desc:"Fragmentos teracristal." },
+    { id:"supernova",name:"Supernova",price:6000,icon:"🌌",desc:"Estallido galáctico." },
+    { id:"goldrain",name:"Lluvia de Oro",price:12000,icon:"🪙",desc:"Monedas y coronas." },
+    { id:"judgment",name:"Juicio Arceus",price:30000,icon:"☄️",desc:"Rayos celestiales." },
+    { id:"eclipse",name:"Eclipse",price:65000,icon:"🌑",desc:"Destellos lunares." },
+    { id:"bigbang",name:"Big Bang",price:120000,icon:"💥",desc:"Tormenta cósmica." }
+  ],
+  auras: [
+    { id:"none",name:"Sin Aura",price:0,icon:"⬜",desc:"Marco clásico." },
+    { id:"electric",name:"Aura Eléctrica",price:1500,icon:"⚡",desc:"Borde chispeante." },
+    { id:"sacredfire",name:"Fuego Ho-Oh",price:3500,icon:"🔥",desc:"Resplandor ardiente." },
+    { id:"teracrystal",name:"Prisma Cristal",price:7000,icon:"💎",desc:"Marco arcoíris." },
+    { id:"celestial",name:"Halo Celestial",price:14000,icon:"✨",desc:"Aura cósmica." },
+    { id:"emperor",name:"Corona Kalos",price:25000,icon:"👑",desc:"Aura dorada real." },
+    { id:"infinity",name:"Trono Infinito",price:45000,icon:"♾️",desc:"Resplandor infinito." },
+    { id:"bigbang",name:"Aura Big Bang",price:100000,icon:"🌠",desc:"Borde prismático." },
+    { id:"joyogod",name:"Aura C2 Suprema",price:250000,icon:"🔱",desc:"Corona máxima." }
+  ],
+  titles: [
+    { id:"novice",name:"Explorador Novato",price:0,icon:"🎒",desc:"Primer paso en francés." },
+    { id:"hunter",name:"Cazador Léxico",price:2000,icon:"🔴",desc:"Dominas las bases." },
+    { id:"parisien",name:"Viajero de Luminalia",price:10000,icon:"🗼",desc:"Hablas con soltura." },
+    { id:"champion",name:"Campeón de Kalos",price:25000,icon:"🏆",desc:"Reconocido en 9 regiones." },
+    { id:"shinylord",name:"Señor Shiny ★",price:60000,icon:"✨",desc:"Cazador estelar." },
+    { id:"immortal",name:"Académico Inmortal",price:120000,icon:"🐉",desc:"Memoria inquebrantable." },
+    { id:"deity",name:"Maestro Francófono ∞",price:300000,icon:"👑",desc:"Título definitivo C2." }
+  ]
+};
+
+const ACHIEVEMENTS = []; // Se expande en pokefrancais_pro.js (55+ logros + Platino)
+
+/* =========================================================================
+   3. SAVE SYSTEM (pokefrancais_save_v1)
+   ========================================================================= */
+const SAVE_KEY = "pokefrancais_save_v1";
+
+function defaultSave() {
+  return {
+    gameMode: "vocab",
+    currentLevel: 1,
+    dirMode: "fr2es", // "fr2es" (FR -> ES) | "es2fr" (ES -> FR)
+    showHintTag: true,
+    autoSpeak: true,
+    strictAccents: false,
+    sound: true,
+    timerSeconds: 12,
+    silhouetteUntil5: true,
+    streak: 0,
+    bestStreak: 0,
+    xp: 0,
+    coins: 0,
+    savedAt: Date.now(),
+    progress: {},
+    mistakes: {},
+    completedLevels: {},
+    stats: { hits:0, attempts:0, crits:0, es2frHits:0, noHintStreak:0, bestNoHintStreak:0, levelsPlayed:[], totalCoinsEarned:0, supremeHits:0, supremeStreak:0, bestSupremeStreak:0, mistakesHealed:0 },
+    achievements: {},
+    owned: { balls:["poke"], themes:["explorer"], particles:["stars"], auras:["none"], titles:["novice"] },
+    equipped: { ball:"poke", theme:"explorer", particle:"stars", aura:"none", title:"novice", buddy:{ dex:25, poke:"Pikachu", shiny:false } }
+  };
+}
+
+function loadSave() {
+  const base = defaultSave();
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return base;
+    const p = JSON.parse(raw);
+    const m = Object.assign(base, p);
+    m.stats = Object.assign(defaultSave().stats, p.stats || {});
+    m.owned = Object.assign(defaultSave().owned, p.owned || {});
+    m.equipped = Object.assign(defaultSave().equipped, p.equipped || {});
+    return m;
+  } catch (e) { return base; }
+}
+
+let SAVE = loadSave();
+function persistSave() { SAVE.savedAt = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); } catch (e) {} }
+function getProg(uid) { if (!SAVE.progress[uid]) SAVE.progress[uid] = { seen:false, count:0, lastSeen:0 }; return SAVE.progress[uid]; }
+function isCaptured(uid) { const p = SAVE.progress[uid]; return Boolean(p && p.count >= 5); }
+function countCaptured(shinyOnly = false) { return WORD_DB.filter(e => (!shinyOnly || e.shiny) && isCaptured(e.uid)).length; }
+
+/* =========================================================================
+   4. DATABASE BUILDER + AUTOMATIC CEFR A1-C2 HYDRATOR (+8.000 WORDS!)
+   ========================================================================= */
+let WORD_DB = [];
+let LEVEL_MAP = {};
+let HYDRATED_PACK = [];
+
+function buildDatabase() {
+  WORD_DB = [];
+  LEVEL_MAP = {};
+  const usedFr = new Set();
+  for (let lv = 1; lv <= 18; lv++) LEVEL_MAP[lv] = [];
+
+  for (let lv = 1; lv <= 18; lv++) {
+    const meta = LEVEL_META[lv - 1];
+    (RAW_FRENCH[lv] || []).forEach(str => {
+      const [dexStr, poke, fr, tag, esStr] = str.split("|");
+      const key = normText(fr, false, true);
+      usedFr.add(key);
+      const entry = {
+        uid: `F${lv}_${dexStr}_${fr}`,
+        level: lv, shiny: meta.shiny, cefr: meta.cefr,
+        dex: parseInt(dexStr, 10), poke: poke.trim(),
+        fr: fr.trim(), tag: tag.trim(),
+        es: esStr.split(",").map(s => s.trim()).filter(Boolean)
+      };
+      WORD_DB.push(entry);
+      LEVEL_MAP[lv].push(entry);
+    });
+  }
+
+  HYDRATED_PACK.forEach(item => {
+    const key = normText(item.fr, false, true);
+    if (!item.fr || usedFr.has(key) || !LEVEL_MAP[item.level]) return;
+    usedFr.add(key);
+    WORD_DB.push(item);
+    LEVEL_MAP[item.level].push(item);
+  });
+}
+
+// IndexedDB Cache for +8,000 CEFR words
+const IDB_NAME = "pokefrancais_dict_db", IDB_STORE = "packs", PACK_KEY = "cefr_fr_es_v1";
+function idbOpen() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(IDB_NAME, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(IDB_STORE);
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+}
+async function idbGet(k) {
+  try { const db = await idbOpen(); return await new Promise((res, rej) => { const rq = db.transaction(IDB_STORE, "readonly").objectStore(IDB_STORE).get(k); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }); } catch { return null; }
+}
+async function idbSet(k, v) {
+  try { const db = await idbOpen(); await new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, "readwrite"); tx.objectStore(IDB_STORE).put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch {}
+}
+
+function posToSpanish(pos) {
+  const m = { noun:"sust.", verb:"verbo", adjective:"adj.", adj:"adj.", adverb:"adv.", adv:"adv.", preposition:"prep.", conjunction:"conj.", pronoun:"pron.", interjection:"interj." };
+  return m[(pos || "").toLowerCase()] || (pos || "voc.");
+}
+
+async function hydrateFullFrenchDict(forceNet = false) {
+  const strip = document.getElementById("syncStrip");
+  const txt = document.getElementById("syncStatusText");
+  const info = document.getElementById("dictCacheInfo");
+
+  if (!forceNet) {
+    const cached = await idbGet(PACK_KEY);
+    if (cached && Array.isArray(cached) && cached.length > 500) {
+      HYDRATED_PACK = cached;
+      buildDatabase();
+      strip.classList.add("ready");
+      txt.innerHTML = `✅ Diccionario completo offline: <strong>${WORD_DB.length} palabras</strong> (CEFR A1–C2 · Francés ↔ Español)`;
+      if (info) info.textContent = `Caché local activa: ${WORD_DB.length} palabras.`;
+      updateTopHUD();
+      return;
+    }
+  }
+
+  txt.innerHTML = `📡 Descargando diccionario completo <strong>CEFR A1–C2 (+8.000 palabras FR↔ES)</strong>...`;
+  try {
+    let vocabJson = null;
+    for (const url of [
+      "https://raw.githubusercontent.com/Gamezxz/flashcard/main/data/vocabulary.json",
+      "https://raw.githubusercontent.com/Gamezxz/flashcard/master/data/vocabulary.json"
+    ]) {
+      try { const r = await fetch(url); if (r.ok) { vocabJson = await r.json(); break; } } catch {}
+    }
+    const pokeRes = await fetch("https://pokeapi.co/api/v2/pokemon-species?limit=1025").then(r => r.json()).catch(() => null);
+    const pokeNames = {};
+    if (pokeRes && pokeRes.results) {
+      pokeRes.results.forEach((p, i) => { pokeNames[i + 1] = p.name.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" "); });
+    }
+
+    if (!Array.isArray(vocabJson)) throw new Error("No vocab source");
+
+    const usedFr = new Set(WORD_DB.map(e => normText(e.fr, false, true)));
+    const buckets = { A1:[1,2], A2:[3,4,5], B1:[6,7,8], B2:[9,10,11], C1:[12,13,14], C2:[15,16,17,18] };
+    const grouped = { A1:[], A2:[], B1:[], B2:[], C1:[], C2:[] };
+
+    vocabJson.forEach(item => {
+      const fr = item?.translations?.fr?.trim();
+      const es = item?.translations?.es?.trim();
+      if (!fr || !es || fr.length > 42) return;
+      const key = normText(fr, false, true);
+      if (usedFr.has(key)) return;
+      usedFr.add(key);
+
+      const cefr = buckets[item.level] ? item.level : "B2";
+      const esList = es.split(/[,;/]/).map(s => s.replace(/\([^)]*\)/g, "").trim()).filter(Boolean);
+      if (!esList.length) return;
+      grouped[cefr].push({ fr, es: esList.slice(0, 5), tag: `${posToSpanish(item.pos)} · ${cefr}`, cefr });
+    });
+
+    const cursors = {};
+    for (let lv = 1; lv <= 18; lv++) {
+      const [minD, maxD] = LEVEL_META[lv - 1].dexRange;
+      const used = new Set((LEVEL_MAP[lv] || []).map(e => e.dex));
+      const unused = [], all = [];
+      for (let d = minD; d <= maxD; d++) { all.push(d); if (!used.has(d)) unused.push(d); }
+      cursors[lv] = { unused, all, idx: 0 };
+    }
+    const nextDex = lv => { const c = cursors[lv]; if (c.unused.length) return c.unused.shift(); return c.all[(c.idx++) % c.all.length]; };
+
+    const generated = [];
+    Object.keys(buckets).forEach(cefr => {
+      const list = grouped[cefr];
+      const lvs = buckets[cefr];
+      const perLv = Math.ceil(list.length / lvs.length) || 1;
+      list.forEach((w, i) => {
+        const lv = lvs[Math.min(lvs.length - 1, Math.floor(i / perLv))];
+        const dex = nextDex(lv);
+        generated.push({
+          uid: `C${lv}_${dex}_${w.fr}`,
+          level: lv, shiny: lv > 9, cefr, dex,
+          poke: pokeNames[dex] || `Pokémon #${dex}`,
+          fr: w.fr, tag: w.tag, es: w.es
+        });
+      });
+    });
+
+    HYDRATED_PACK = generated;
+    await idbSet(PACK_KEY, generated);
+    buildDatabase();
+    strip.classList.add("ready");
+    txt.innerHTML = `✅ ¡Diccionario cargado offline! <strong>${WORD_DB.length} palabras</strong> (CEFR A1–C2 · Francés ↔ Español)`;
+    if (info) info.textContent = `Caché local activa: ${WORD_DB.length} palabras.`;
+    updateTopHUD();
+  } catch (e) {
+    txt.innerHTML = `📦 Modo offline: <strong>${WORD_DB.length} palabras</strong> base activas · Pulsa 🔄 RECARGAR en ⚙️ con internet.`;
+  }
+}
+
+/* =========================================================================
+   5. TEXT NORMALIZER (FRENCH & SPANISH) + FRENCH TTS (fr-FR) + 8-BIT SFX
+   ========================================================================= */
+function normText(str, strictAccents = false, stripFrArticles = false) {
+  let s = (str || "").toLowerCase().trim()
+    .replace(/[’`´]/g, "'")
+    .replace(/œ/g, strictAccents ? "œ" : "oe")
+    .replace(/æ/g, strictAccents ? "æ" : "ae");
+  if (!strictAccents) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (stripFrArticles) {
+    s = s.replace(/^(le |la |les |un |une |des |du |de la |l'|se |s')\s*/i, "");
+  } else {
+    s = s.replace(/^(el |la |los |las |un |una |lo )\s*/i, "");
+  }
+  return s.replace(/[¡!¿?.,;:()]/g, "").replace(/\s+/g, " ").trim();
+}
+
+// French Native TTS (fr-FR)
+let frVoice = null;
+function loadFrVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = window.speechSynthesis.getVoices();
+  frVoice = vs.find(v => v.lang && v.lang.toLowerCase() === "fr-fr") ||
+            vs.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) || null;
+}
+if ("speechSynthesis" in window) { loadFrVoice(); window.speechSynthesis.onvoiceschanged = loadFrVoice; }
+
+function speakFrench(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "fr-FR";
+    if (frVoice) u.voice = frVoice;
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function speakCurrentWord() {
+  if (currentEntry) speakFrench(currentEntry.fr);
+}
+
+// 8-bit Audio Synth
+let audioCtx = null;
+function ensureAudio() {
+  if (!SAVE.sound) return null;
+  if (!audioCtx) { const C = window.AudioContext || window.webkitAudioContext; if (C) audioCtx = new C(); }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, dur, type = "square", vol = 0.08, delay = 0) {
+  const ctx = ensureAudio(); if (!ctx) return;
+  const t = ctx.currentTime + delay, osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + dur);
+}
+const SFX = {
+  encounter(){ playTone(440,0.07,"square",0.06,0); playTone(554,0.07,"square",0.06,0.07); playTone(659,0.12,"square",0.07,0.14); },
+  discover(){ [523,659,784,1046].forEach((f,i)=>playTone(f,0.12,"triangle",0.1,i*0.09)); },
+  hit(){ playTone(587,0.08,"square",0.08,0); playTone(880,0.14,"square",0.09,0.08); },
+  crit(){ playTone(880,0.06,"square",0.09,0); playTone(1174,0.06,"square",0.09,0.06); playTone(1568,0.16,"square",0.1,0.12); },
+  capture(){ [[523,0.1,0],[659,0.1,0.1],[784,0.1,0.2],[1046,0.22,0.3],[784,0.1,0.52],[1046,0.38,0.64]].forEach(([f,d,t])=>playTone(f,d,"square",0.09,t)); },
+  achievement(){ [[659,0.08,0],[784,0.08,0.08],[1046,0.08,0.16],[1318,0.25,0.24]].forEach(([f,d,t])=>playTone(f,d,"triangle",0.11,t)); },
+  buy(){ playTone(987,0.07,"square",0.08,0); playTone(1318,0.16,"square",0.09,0.07); },
+  wrong(){ playTone(190,0.14,"sawtooth",0.08,0); playTone(145,0.22,"sawtooth",0.08,0.12); },
+  flee(){ playTone(420,0.08,"triangle",0.07,0); playTone(260,0.15,"triangle",0.07,0.1); },
+  tick(){ playTone(900,0.03,"square",0.03,0); },
+  click(){ playTone(660,0.04,"square",0.04,0); }
+};
+
+/* =========================================================================
+   6. PMDCOLLAB SPRITE & PORTRAIT ENGINE + PIXEL BIOMES
+   ========================================================================= */
+const PMD_BASE = "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master";
+const animCache = new Map();
+function pad4(n) { return String(n).padStart(4, "0"); }
+function getPortraitUrl(dex, shiny, em = "Normal") { const d = pad4(dex); return shiny ? `${PMD_BASE}/portrait/${d}/0000/0001/${em}.png` : `${PMD_BASE}/portrait/${d}/${em}.png`; }
+function getPokeApiSprite(dex, shiny) { return shiny ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${dex}.png` : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${dex}.png`; }
+
+function setPortraitWithFallback(imgEl, dex, shiny, em = "Normal") {
+  imgEl.onerror = null;
+  const chain = [getPortraitUrl(dex, shiny, em)];
+  if (em !== "Normal") chain.push(getPortraitUrl(dex, shiny, "Normal"));
+  if (shiny) chain.push(getPortraitUrl(dex, false, em), getPortraitUrl(dex, false, "Normal"));
+  chain.push(getPokeApiSprite(dex, shiny));
+  let idx = 0;
+  imgEl.onerror = () => { idx++; if (idx < chain.length) imgEl.src = chain[idx]; else imgEl.onerror = null; };
+  imgEl.src = chain[0];
+}
+
+let buddyTimer = null;
+function renderBuddy(em = "Normal", msg = null) {
+  const b = SAVE.equipped.buddy || { dex:25, poke:"Pikachu", shiny:false };
+  const img = document.getElementById("buddyPortrait");
+  document.getElementById("buddyFrame").classList.toggle("shiny", Boolean(b.shiny));
+  document.getElementById("buddyNameTag").textContent = `🐾 ${b.shiny ? "★ " : ""}${b.poke.toUpperCase()}`;
+  setPortraitWithFallback(img, b.dex, b.shiny, em);
+  if (msg) document.getElementById("buddyBubble").textContent = msg;
+  clearTimeout(buddyTimer);
+  if (em !== "Normal") buddyTimer = setTimeout(() => setPortraitWithFallback(img, b.dex, b.shiny, "Normal"), 2200);
+}
+function pokeBuddy() {
+  SFX.discover();
+  const cheers = ["Très bien ! 💪","Courage ! ⭐","Bravo ! 🔥","Allons-y !","Magnifique ! ✨"];
+  renderBuddy("Happy", cheers[Math.floor(Math.random() * cheers.length)]);
+}
+
+let activeSprite = null, spriteReqToken = 0;
+function loadImage(url) { return new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+async function fetchPMDSprite(dex, shiny) {
+  const key = `${dex}_${shiny ? 1 : 0}`;
+  if (animCache.has(key)) return animCache.get(key);
+  const d = pad4(dex);
+  const bases = shiny ? [{ p:`${PMD_BASE}/sprite/${d}/0000/0001`, tint:false }, { p:`${PMD_BASE}/sprite/${d}`, tint:true }] : [{ p:`${PMD_BASE}/sprite/${d}`, tint:false }];
+  for (const b of bases) {
+    try {
+      const xr = await fetch(`${b.p}/AnimData.xml`);
+      if (!xr.ok) continue;
+      const doc = new DOMParser().parseFromString(await xr.text(), "text/xml");
+      const anims = Array.from(doc.querySelectorAll("Anim"));
+      const findA = n => anims.find(a => a.querySelector("Name")?.textContent === n);
+      let ch = findA("Idle") || findA("Walk") || anims[0];
+      if (!ch) continue;
+      const cp = ch.querySelector("CopyOf")?.textContent;
+      if (cp) ch = findA(cp) || ch;
+      const name = ch.querySelector("Name")?.textContent || "Idle";
+      const fw = parseInt(ch.querySelector("FrameWidth")?.textContent || "0", 10);
+      const fh = parseInt(ch.querySelector("FrameHeight")?.textContent || "0", 10);
+      const durs = Array.from(ch.querySelectorAll("Durations > Duration")).map(x => Math.max(1, parseInt(x.textContent, 10) || 6));
+      if (!fw || !fh || !durs.length) continue;
+      const img = await loadImage(`${b.p}/${name}-Anim.png`);
+      const data = { img, fw, fh, durations: durs, frames: Math.max(1, Math.floor(img.width / fw)), shinyTint: b.tint };
+      animCache.set(key, data);
+      return data;
+    } catch {}
+  }
+  animCache.set(key, null);
+  return null;
+}
+
+async function displayPokemonSprite(entry, revealed) {
+  const tok = ++spriteReqToken;
+  const cv = document.getElementById("spriteCanvas"), fb = document.getElementById("spriteFallbackImg");
+  activeSprite = null;
+  applySilhouetteClass(revealed, entry.shiny);
+  const sd = await fetchPMDSprite(entry.dex, entry.shiny);
+  if (tok !== spriteReqToken) return;
+  if (sd) {
+    fb.style.display = "none"; cv.style.display = "block";
+    activeSprite = { ...sd, frameIdx: 0, elapsed: 0 };
+    cv.classList.toggle("shiny-tint", Boolean(sd.shinyTint && revealed));
+  } else {
+    cv.style.display = "none"; fb.style.display = "block";
+    setPortraitWithFallback(fb, entry.dex, entry.shiny, "Normal");
+  }
+}
+
+function applySilhouetteClass(revealed, shiny) {
+  const useSil = !revealed && SAVE.silhouetteUntil5;
+  const cls = shiny ? "silhouette-shiny" : "silhouette";
+  ["spriteCanvas","spriteFallbackImg","battlePortrait"].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove("silhouette","silhouette-shiny");
+    if (useSil) el.classList.add(cls);
+  });
+}
+
+// Pixel Biomes Canvas
+const bgCanvas = document.getElementById("bgCanvas"), bgCtx = bgCanvas.getContext("2d");
+const spCanvas = document.getElementById("spriteCanvas"), spCtx = spCanvas.getContext("2d");
+const BIOMES = {
+  kanto:{ sky1:"#4ea8de",sky2:"#90e0ef",hill1:"#52b788",hill2:"#2d6a4f",ground:"#74c69d",path:"#e9d8a6",acc:"#ff595e" },
+  johto:{ sky1:"#e07a5f",sky2:"#f2cc8f",hill1:"#bc6c25",hill2:"#6c584c",ground:"#dda15e",path:"#fefae0",acc:"#e63946" },
+  hoenn:{ sky1:"#0077b6",sky2:"#90e0ef",hill1:"#00b4d8",hill2:"#0096c7",ground:"#f4d35e",path:"#faf0ca",acc:"#fff" },
+  sinnoh:{ sky1:"#5e60ce",sky2:"#a9def9",hill1:"#adb5bd",hill2:"#6c757d",ground:"#e9ecef",path:"#ced4da",acc:"#fff" },
+  unova:{ sky1:"#1d3557",sky2:"#457b9d",hill1:"#2b2d42",hill2:"#1b263b",ground:"#415a77",path:"#778da9",acc:"#ffd166" },
+  kalos:{ sky1:"#7209b7",sky2:"#f72585",hill1:"#480ca8",hill2:"#3a0ca3",ground:"#560bad",path:"#cdb4db",acc:"#ffb703" },
+  alola:{ sky1:"#ff5400",sky2:"#ffbd00",hill1:"#ff6d00",hill2:"#0077b6",ground:"#f4a261",path:"#ffe5b4",acc:"#06d6a0" },
+  galar:{ sky1:"#240046",sky2:"#5a189a",hill1:"#386641",hill2:"#2b9348",ground:"#55a630",path:"#a7c957",acc:"#e0aaff" },
+  paldea:{ sky1:"#03045e",sky2:"#00b4d8",hill1:"#3c096c",hill2:"#240046",ground:"#4cc9f0",path:"#90e0ef",acc:"#ff006e" }
+};
+const BG_PTS = Array.from({length:30}, (_,i) => ({ x:(i*37)%240, y:(i*23)%90, sp:0.15+(i%5)*0.08, ph:i*0.7 }));
+
+function drawBackground(time) {
+  const meta = LEVEL_META[SAVE.currentLevel - 1];
+  const isGB = SAVE.equipped.theme === "gameboy";
+  const pal = isGB ? { sky1:"#9bbc0f",sky2:"#8bac0f",hill1:"#306230",hill2:"#0f380f",ground:"#8bac0f",path:"#9bbc0f",acc:"#0f380f" } : BIOMES[meta.biome];
+  const w = bgCanvas.width, h = bgCanvas.height;
+  for (let i = 0; i < 6; i++) {
+    bgCtx.fillStyle = (meta.shiny && !isGB) ? (i<3?"#130b29":i<5?"#29154d":"#4a1f6e") : (i<3?pal.sky1:pal.sky2);
+    bgCtx.fillRect(0, Math.floor((h*0.6/6)*i), w, Math.ceil(h*0.6/6)+1);
+  }
+  bgCtx.fillStyle = isGB ? "#0f380f" : (meta.shiny ? "#ffd166" : "#fff3b0");
+  bgCtx.fillRect(190, 12, 16, 16);
+  bgCtx.fillStyle = isGB ? "rgba(15,56,15,0.25)" : "rgba(255,255,255,0.55)";
+  for (let c = 0; c < 4; c++) {
+    const cx = Math.floor(((time*0.006*(c%2?1:0.7))+c*68)%(w+40))-30;
+    bgCtx.fillRect(cx, 10+(c%3)*11, 24, 6);
+  }
+  bgCtx.fillStyle = (meta.shiny && !isGB) ? "#2e1c59" : pal.hill2;
+  for (let x = 0; x < w; x += 6) { const hh = Math.floor(14+Math.sin(x*0.05)*8); bgCtx.fillRect(x, 62-hh, 6, hh+4); }
+  bgCtx.fillStyle = (meta.shiny && !isGB) ? "#3f2775" : pal.hill1;
+  for (let x = 0; x < w; x += 4) { const hh = Math.floor(8+Math.sin(x*0.08+2)*5); bgCtx.fillRect(x, 66-hh, 4, hh+4); }
+  bgCtx.fillStyle = (meta.shiny && !isGB) ? "#241942" : pal.ground;
+  bgCtx.fillRect(0, 64, w, h-64);
+  bgCtx.fillStyle = (meta.shiny && !isGB) ? "#4d3580" : pal.path;
+  bgCtx.fillRect(72, 76, 96, 16); bgCtx.fillRect(80, 73, 80, 22);
+  BG_PTS.forEach(p => {
+    if (meta.shiny && Math.sin(time*0.006+p.ph)>0.3) {
+      bgCtx.fillStyle = "#ffd166"; bgCtx.fillRect(p.x, Math.floor(p.y*0.75), 2, 2);
+    }
+  });
+}
+
+let lastT = performance.now();
+function mainRenderLoop(now) {
+  const dt = Math.min(100, now - lastT); lastT = now;
+  drawBackground(now);
+  if (activeSprite) {
+    activeSprite.elapsed += dt;
+    const dur = (activeSprite.durations[activeSprite.frameIdx] || 6) * (1000/60);
+    if (activeSprite.elapsed >= dur) { activeSprite.elapsed -= dur; activeSprite.frameIdx = (activeSprite.frameIdx+1)%activeSprite.frames; }
+    spCtx.clearRect(0, 0, spCanvas.width, spCanvas.height); spCtx.imageSmoothingEnabled = false;
+    const { img, fw, fh, frameIdx } = activeSprite;
+    const sc = Math.max(2, Math.min(4, Math.floor(114/Math.max(fw, fh))));
+    const dw = fw*sc, dh = fh*sc;
+    spCtx.drawImage(img, frameIdx*fw, 0, fw, fh, Math.floor((spCanvas.width-dw)/2), Math.floor(spCanvas.height-dh-4), dw, dh);
+  }
+  updateTimer(dt);
+  requestAnimationFrame(mainRenderLoop);
+}
+
+/* =========================================================================
+   7. CORE GAMEPLAY (FR->ES & ES->FR, COMBO, CRIT <3.5s, TIMER ONLY ON FOCUS)
+   ========================================================================= */
+let currentEntry = null, lastEntryUid = null, isPaused = false, isAnimating = false;
+let timeLeft = 12, timeMax = 12, activeElapsedSec = 0, warnTicked = false, hintLevel = 0;
+
+function getComboMultiplier(s) { return s>=15?5:s>=7?3:s>=3?2:1; }
+function getEquippedBallClass() { return (COSMETICS.balls.find(x => x.id === SAVE.equipped.ball) || COSMETICS.balls[0]).cls; }
+
+function getLevelPoolInfo(lv) {
+  const entries = LEVEL_MAP[lv] || [];
+  const seen = entries.filter(e => getProg(e.uid).seen);
+  const captured = entries.filter(e => isCaptured(e.uid));
+  const activeUncaptured = seen.filter(e => !isCaptured(e.uid));
+  const unseen = entries.filter(e => !getProg(e.uid).seen);
+  return { entries, seen, captured, activeUncaptured, unseen };
+}
+
+function pickNextEntry(forceDiscover = false) {
+  const info = getLevelPoolInfo(SAVE.currentLevel);
+  if (!info.entries.length) return null;
+  if (info.unseen.length > 0) {
+    if (forceDiscover || info.seen.length === 0 || info.activeUncaptured.length < 4) return info.unseen[0];
+    if (info.activeUncaptured.length < 7 && Math.random() < 0.25) return info.unseen[0];
+  }
+  let cands = info.seen.filter(e => e.uid !== lastEntryUid);
+  if (!cands.length) cands = info.seen;
+  const w = [];
+  cands.forEach(e => { const n = getProg(e.uid).count < 5 ? (7 - getProg(e.uid).count) : 1; for (let i=0;i<n;i++) w.push(e); });
+  return w[Math.floor(Math.random() * w.length)];
+}
+
+function renderPromptCard() {
+  if (!currentEntry) return;
+  const isFr2Es = SAVE.dirMode === "fr2es";
+  const promptText = isFr2Es ? currentEntry.fr : currentEntry.es[0];
+  const wEl = document.getElementById("wordMain");
+  wEl.textContent = promptText;
+  const len = promptText.length;
+  wEl.style.fontSize = len <= 10 ? "38px" : len <= 18 ? "30px" : len <= 26 ? "24px" : "20px";
+
+  const tagEl = document.getElementById("wordTag");
+  tagEl.textContent = `${currentEntry.tag} · ${currentEntry.cefr}`;
+  tagEl.classList.toggle("hidden", !SAVE.showHintTag);
+
+  document.getElementById("wordDirBadge").textContent = isFr2Es ? "🇫🇷 → Escribe en ESPAÑOL" : "🇪🇸 → Escribe en FRANCÉS";
+  document.getElementById("btnWordTTS").style.display = isFr2Es ? "block" : "none";
+  document.getElementById("accentBar").classList.toggle("show", !isFr2Es);
+}
+
+function startEncounter(specificEntry = null, forceDiscover = false) {
+  const entry = specificEntry || pickNextEntry(forceDiscover);
+  if (!entry) return;
+  currentEntry = entry; lastEntryUid = entry.uid;
+  isAnimating = false; warnTicked = false; activeElapsedSec = 0; hintLevel = 0;
+
+  const prog = getProg(entry.uid), isFirst = !prog.seen, cap = prog.count >= 5;
+  const meta = LEVEL_META[SAVE.currentLevel - 1];
+  document.getElementById("arenaWrapper").classList.toggle("shiny-arena", meta.shiny);
+  document.getElementById("wordCard").classList.toggle("shiny", meta.shiny);
+  document.getElementById("portraitFrame").classList.toggle("shiny", meta.shiny);
+
+  renderPromptCard();
+  document.getElementById("pokeName").textContent = (cap || !SAVE.silhouetteUntil5)
+    ? `${entry.shiny ? "★ " : ""}${entry.poke.toUpperCase()}`
+    : `${entry.shiny ? "★ " : ""}??? (#${pad4(entry.dex)})`;
+
+  renderMasteryPips(prog.count);
+  setPortraitWithFallback(document.getElementById("battlePortrait"), entry.dex, entry.shiny, "Normal");
+  displayPokemonSprite(entry, cap);
+
+  document.getElementById("answerInput").value = "";
+  document.getElementById("critIndicator").classList.remove("expired");
+  setDialogue(SAVE.dirMode === "fr2es" ? "Traduce esta palabra francesa al ESPAÑOL." : "Escribe esta palabra en FRANCÉS (puedes omitir el artículo).", "");
+
+  timeMax = SAVE.timerSeconds; timeLeft = timeMax;
+  updateTimerVisual(); updateTopHUD();
+
+  if (isFirst) {
+    prog.seen = true; prog.lastSeen = Date.now(); persistSave(); updateTopHUD();
+    openDiscoveryModal(entry);
+  } else {
+    isPaused = false; SFX.encounter();
+    if (SAVE.autoSpeak && SAVE.dirMode === "fr2es") speakFrench(entry.fr);
+  }
+}
+
+function renderMasteryPips(count) {
+  const wrap = document.getElementById("masteryPips"), bCls = getEquippedBallClass();
+  wrap.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement("div");
+    d.className = "pip" + (i < count ? ` ball-style ${bCls} ${count>=5?"mastered":"filled"}` : "");
+    wrap.appendChild(d);
+  }
+}
+
+function openDiscoveryModal(entry) {
+  isPaused = true; SFX.discover(); renderBuddy("Inspired", "Nouveau mot ! ✨");
+  document.getElementById("discLevelBadge").textContent = `NV. ${entry.level}${entry.shiny ? " ★" : ""} · ${entry.cefr}`;
+  document.getElementById("discFr").textContent = entry.fr;
+  document.getElementById("discTag").textContent = entry.tag;
+  document.getElementById("discEs").textContent = entry.es[0].toUpperCase();
+  document.getElementById("discExtra").textContent = entry.es.length > 1 ? `También acepta: ${entry.es.slice(1).join(", ")}` : "";
+  document.getElementById("discPokeName").textContent = `${entry.shiny ? "★ " : ""}#${pad4(entry.dex)} ${SAVE.silhouetteUntil5 ? "???" : entry.poke}`;
+  const img = document.getElementById("discPortrait");
+  img.classList.remove("silhouette","silhouette-shiny");
+  if (SAVE.silhouetteUntil5) img.classList.add(entry.shiny ? "silhouette-shiny" : "silhouette");
+  setPortraitWithFallback(img, entry.dex, entry.shiny, "Normal");
+  document.getElementById("discoveryModal").classList.add("open");
+  if (SAVE.autoSpeak) speakFrench(entry.fr);
+  setTimeout(() => document.getElementById("btnDiscConfirm").focus(), 50);
+}
+
+function closeDiscoveryModal() {
+  document.getElementById("discoveryModal").classList.remove("open");
+  isPaused = false; activeElapsedSec = 0; SFX.click();
+}
+
+function checkAnswerMatch(raw, entry) {
+  if (!raw.trim()) return false;
+  if (SAVE.dirMode === "fr2es") {
+    const clean = normText(raw, false, false);
+    return entry.es.some(m => normText(m, false, false) === clean);
+  } else {
+    const strict = SAVE.strictAccents;
+    const uFull = normText(raw, strict, false);
+    const uNoArt = normText(raw, strict, true);
+    const tFull = normText(entry.fr, strict, false);
+    const tNoArt = normText(entry.fr, strict, true);
+    return uFull === tFull || uNoArt === tNoArt;
+  }
+}
+
+function submitAnswer() {
+  if (!currentEntry || isPaused || isAnimating) return;
+  const val = document.getElementById("answerInput").value;
+  if (!val.trim()) return;
+  if (checkAnswerMatch(val, currentEntry)) handleCorrectCapture();
+  else handleWrongAnswer();
+}
+
+function handleCorrectCapture() {
+  isAnimating = true;
+  const entry = currentEntry, prog = getProg(entry.uid), wasCap = prog.count >= 5;
+  prog.count = Math.min(5, prog.count + 1); prog.lastSeen = Date.now();
+  SAVE.streak++; if (SAVE.streak > SAVE.bestStreak) SAVE.bestStreak = SAVE.streak;
+  SAVE.stats.hits++; SAVE.stats.attempts++;
+  if (SAVE.dirMode === "es2fr") SAVE.stats.es2frHits++;
+  if (!SAVE.showHintTag) {
+    SAVE.stats.noHintStreak++;
+    if (SAVE.stats.noHintStreak > SAVE.stats.bestNoHintStreak) SAVE.stats.bestNoHintStreak = SAVE.stats.noHintStreak;
+  } else SAVE.stats.noHintStreak = 0;
+  if (!SAVE.stats.levelsPlayed.includes(entry.level)) SAVE.stats.levelsPlayed.push(entry.level);
+
+  const mult = getComboMultiplier(SAVE.streak);
+  const isCrit = activeElapsedSec <= 3.5;
+  if (isCrit) SAVE.stats.crits++;
+
+  const justCap = !wasCap && prog.count === 5;
+  const coinsGain = (10 + (entry.shiny?10:0) + (isCrit?15:0)) * mult + (justCap ? (entry.shiny?100:50) : 0);
+  const xpGain = ((justCap?150:35) + (entry.shiny?40:0) + (isCrit?25:0)) * mult;
+  SAVE.coins += coinsGain; SAVE.stats.totalCoinsEarned += coinsGain; SAVE.xp += xpGain;
+  persistSave();
+
+  renderMasteryPips(prog.count); updateTopHUD();
+  if (SAVE.autoSpeak && SAVE.dirMode === "es2fr") speakFrench(entry.fr);
+
+  const ball = document.getElementById("thrownBall"), holder = document.getElementById("spriteHolder");
+  ball.className = `thrown-ball ball-style ${getEquippedBallClass()}`;
+  ball.style.display = "block"; ball.classList.add("anim-wobble");
+  holder.classList.remove("anim-shake","anim-hit"); void holder.offsetWidth; holder.classList.add("anim-shake","anim-hit");
+  spawnEquippedParticles(justCap ? 24 : (isCrit ? 16 : 10));
+
+  if (justCap) {
+    SFX.capture(); applySilhouetteClass(true, entry.shiny);
+    document.getElementById("pokeName").textContent = `${entry.shiny?"★ ":""}${entry.poke.toUpperCase()} ¡CAPTURADO!`;
+    setPortraitWithFallback(document.getElementById("battlePortrait"), entry.dex, entry.shiny, "Joyous");
+    renderBuddy("Joyous", `Bravo ! ${entry.poke} ! 🎉`);
+    spawnFloatMsg(`★ ¡${entry.poke.toUpperCase()} CAPTURADO! +${coinsGain}🪙 ★`, "#ffd166");
+    setDialogue(`🎉 ¡5/5! "${entry.fr}" = ${entry.es[0]} · +${coinsGain}🪙 +${xpGain} XP`, "gold");
+    checkAchievements();
+    setTimeout(() => { ball.style.display="none"; ball.classList.remove("anim-wobble"); startEncounter(); }, 2000);
+  } else {
+    isCrit ? SFX.crit() : SFX.hit();
+    setPortraitWithFallback(document.getElementById("battlePortrait"), entry.dex, entry.shiny, "Surprised");
+    renderBuddy(isCrit?"Inspired":"Happy", isCrit ? `CRITIQUE ${activeElapsedSec.toFixed(1)}s ! ⚡` : (mult>1 ? `Combo x${mult} ! 🔥` : "Très bien ! ✨"));
+    spawnFloatMsg(isCrit ? `⚡ ¡CRÍTICO x${mult}! +${coinsGain}🪙` : `${wasCap?"REPASO":`${prog.count}/5`} · +${coinsGain}🪙`, isCrit?"#ffd166":"#06d6a0");
+    setDialogue(`${isCrit?"⚡ ¡CRÍTICO! ":"✅ ¡Bien! "}"${entry.fr}" = ${entry.es[0]} · +${coinsGain}🪙 (x${mult})`, isCrit?"gold":"good");
+    checkAchievements();
+    setTimeout(() => { ball.style.display="none"; ball.classList.remove("anim-wobble"); startEncounter(); }, 1050);
+  }
+}
+
+function handleWrongAnswer() {
+  SFX.wrong(); SAVE.streak = 0; SAVE.stats.noHintStreak = 0; SAVE.stats.attempts++;
+  if (currentEntry) SAVE.mistakes[currentEntry.uid] = Math.min(5, (SAVE.mistakes[currentEntry.uid] || 0) + 1);
+  persistSave(); updateTopHUD();
+  const arena = document.getElementById("arenaWrapper"), holder = document.getElementById("spriteHolder");
+  arena.classList.remove("anim-screen-shake"); holder.classList.remove("anim-shake"); void arena.offsetWidth;
+  arena.classList.add("anim-screen-shake"); holder.classList.add("anim-shake");
+  renderBuddy("Worried", "Presque ! Essaie encore !");
+  const target = SAVE.dirMode === "fr2es" ? currentEntry.es[0] : currentEntry.fr;
+  spawnFloatMsg("¡FALLO! INTENTA OTRA VEZ", "#ef476f");
+  setDialogue(`❌ Incorrecto... (Pista: empieza por "${target[0].toUpperCase()}...")`, "bad");
+  document.getElementById("answerInput").select();
+}
+
+function handleTimeOut(skipped = false) {
+  if (isAnimating || !currentEntry) return;
+  isAnimating = true; SFX.flee(); SAVE.streak = 0; SAVE.stats.noHintStreak = 0;
+  if (!skipped) { SAVE.stats.attempts++; SAVE.mistakes[currentEntry.uid] = Math.min(5, (SAVE.mistakes[currentEntry.uid]||0)+1); }
+  persistSave(); updateTopHUD();
+  renderBuddy("Sad", "La prochaine fois !");
+  spawnFloatMsg(skipped?"💨 SALTADO":"⏰ ¡SE ESCAPÓ!", "#ffd166");
+  setDialogue(`💨 "${currentEntry.fr}" = "${currentEntry.es.join(", ")}" (${currentEntry.tag})`, "bad");
+  if (SAVE.autoSpeak) speakFrench(currentEntry.fr);
+  setTimeout(() => startEncounter(), 1850);
+}
+
+function skipEncounter() { if (!isPaused && !isAnimating) handleTimeOut(true); }
+function forceNewWord() {
+  if (isAnimating) return;
+  if (!getLevelPoolInfo(SAVE.currentLevel).unseen.length) { setDialogue("🌟 ¡Ya descubriste todas las palabras de este nivel!", "gold"); return; }
+  startEncounter(null, true);
+}
+
+function useProgressiveHint() {
+  if (!currentEntry || isPaused || isAnimating) return;
+  hintLevel++; activeElapsedSec = Math.max(activeElapsedSec, 4.0); SFX.click();
+  speakFrench(currentEntry.fr);
+  const target = SAVE.dirMode === "fr2es" ? currentEntry.es[0] : currentEntry.fr;
+  const ch = Array.from(target);
+  const rev = hintLevel === 1 ? 1 : Math.max(2, Math.ceil(ch.length / 2));
+  const masked = ch.map((c, i) => (i < rev || c === " " || c === "'" ? c : "_")).join(" ");
+  setDialogue(`💡 PISTA ${hintLevel}: ${masked.toUpperCase()} (${currentEntry.tag})`, "gold");
+}
+
+// Timer ONLY runs while focused inside #answerInput!
+function updateTimer(dt) {
+  if (isPaused || isAnimating || !currentEntry) return;
+  const inInput = document.activeElement === document.getElementById("answerInput");
+  const lbl = document.getElementById("timerLabel");
+  if (!inInput) {
+    if (timeMax > 0 && lbl) {
+      const waitTxt = `⏸️ ${timeLeft.toFixed(1)}s`;
+      if (lbl.textContent !== waitTxt) lbl.textContent = waitTxt;
+    }
+    return;
+  }
+  activeElapsedSec += dt / 1000;
+  document.getElementById("critIndicator").classList.toggle("expired", activeElapsedSec > 3.5);
+  if (timeMax <= 0) return;
+  timeLeft -= dt / 1000;
+  if (timeLeft <= 3.1 && !warnTicked) { warnTicked = true; SFX.tick(); renderBuddy("Surprised", "Vite ! ⏱️"); }
+  if (timeLeft <= 0) { timeLeft = 0; updateTimerVisual(); handleTimeOut(false); return; }
+  updateTimerVisual();
+}
+
+function updateTimerVisual() {
+  const lbl = document.getElementById("timerLabel"), fill = document.getElementById("timerFill");
+  if (timeMax <= 0) { lbl.textContent = "⏱️ ZEN ∞"; fill.style.width = "100%"; fill.className = "timer-fill"; return; }
+  const pct = Math.max(0, (timeLeft / timeMax) * 100);
+  lbl.textContent = `⏱️ ${timeLeft.toFixed(1)}s`;
+  fill.style.width = pct + "%";
+  fill.className = "timer-fill" + (pct < 28 ? " danger" : pct < 55 ? " warn" : "");
+}
+
+/* =========================================================================
+   8. VISUAL FX, HUD, MODALS, SHOP, SETTINGS & MOBILE FLOATING KEYBOARD
+   ========================================================================= */
+function setDialogue(msg, tone = "") { const e = document.getElementById("dialogueText"); e.textContent = msg; e.className = "dialogue-text" + (tone ? " "+tone : ""); }
+function spawnFloatMsg(text, color) { const e = document.createElement("div"); e.className = "float-msg"; e.textContent = text; e.style.color = color; document.getElementById("arenaWrapper").appendChild(e); setTimeout(() => e.remove(), 1280); }
+
+function spawnEquippedParticles(count) {
+  const arena = document.getElementById("arenaWrapper"), st = SAVE.equipped.particle || "stars";
+  const map = {
+    stars:{g:["★","✦"],c:["#ffd166","#06d6a0"]}, sakura:{g:["🌸"],c:["#ff9ebb"]}, thunder:{g:["⚡"],c:["#ffe600","#4cc9f0"]},
+    dragon:{g:["🔥"],c:["#ff6b35","#4cc9f0"]}, rainbow:{g:["✦"],c:["#ff595e","#ffca3a","#8ac926","#1982c4","#c77dff"]},
+    teraburst:{g:["💎","✦"],c:["#72efdd","#ff70a6"]}, supernova:{g:["🌌","✨","★"],c:["#c77dff","#00f5d4","#ffd166"]},
+    goldrain:{g:["🪙","👑"],c:["#ffd166","#fff3b0"]}, judgment:{g:["☄️","⚡","👑"],c:["#ffe066","#fff"]},
+    eclipse:{g:["🌑","💫"],c:["#c77dff","#00f5d4"]}, bigbang:{g:["💥","🌠","💎","👑"],c:["#ffe066","#00f5d4","#ff006e","#fff"]}
+  }[st] || {g:["★"],c:["#ffd166"]};
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("div"); p.className = "fx-particle"; p.style.left = "50%"; p.style.bottom = "92px";
+    const col = map.c[i % map.c.length]; p.textContent = map.g[i % map.g.length]; p.style.color = col;
+    arena.appendChild(p);
+    const ang = (Math.PI*2*i)/count + Math.random()*0.4, dist = 50 + Math.random()*95;
+    p.animate([{transform:"translate(0,0) scale(1.2)",opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${-Math.sin(ang)*dist-20}px) scale(0.3)`,opacity:0}],{duration:720+Math.random()*320,easing:"ease-out"});
+    setTimeout(() => p.remove(), 1100);
+  }
+}
+
+function checkAchievements() {} // Se llena en pokefrancais_pro.js
+
+function applyCosmetics() {
+  document.body.setAttribute("data-theme", SAVE.equipped.theme || "explorer");
+  document.getElementById("headerBallIcon").className = `pokeball-icon ball-style ${getEquippedBallClass()}`;
+  const aura = SAVE.equipped.aura || "none";
+  ["arenaWrapper","wordCard"].forEach(id => { const el = document.getElementById(id); if (aura==="none") el.removeAttribute("data-aura"); else el.setAttribute("data-aura", aura); });
+  const tObj = COSMETICS.titles.find(t => t.id === SAVE.equipped.title) || COSMETICS.titles[0];
+  document.getElementById("playerTitleBanner").textContent = `${tObj.icon} ${tObj.name}`;
+  renderBuddy("Normal");
+  if (currentEntry) renderMasteryPips(getProg(currentEntry.uid).count);
+}
+
+function updateTopHUD() {
+  document.getElementById("statCaptured").textContent = countCaptured();
+  document.getElementById("statTotal").textContent = WORD_DB.length;
+  document.getElementById("statCoins").textContent = SAVE.coins;
+  document.getElementById("statStreak").textContent = SAVE.streak;
+  document.getElementById("statTrainerLv").textContent = Math.floor(SAVE.xp / 250) + 1;
+  const m = getComboMultiplier(SAVE.streak), cb = document.getElementById("comboBadge");
+  cb.textContent = `x${m}`; cb.className = "combo-badge" + (m>=5?" x5":m>=3?" x3":m>=2?" x2":"");
+  document.getElementById("critRecordText").textContent = `⚡ Críticos: ${SAVE.stats.crits} · Mejor racha: ${SAVE.bestStreak}`;
+
+  const meta = LEVEL_META[SAVE.currentLevel - 1], info = getLevelPoolInfo(SAVE.currentLevel);
+  const b = document.getElementById("levelBadge");
+  b.textContent = `NV. ${meta.id}${meta.shiny?" ★":""}`; b.className = "level-badge" + (meta.shiny?" shiny":"");
+  document.getElementById("levelName").textContent = `GEN ${meta.gen}: ${meta.region.toUpperCase()}`;
+  document.getElementById("levelSub").textContent = `${meta.jlpt} — ${meta.desc} (${info.captured.length}/${info.entries.length})`;
+  document.getElementById("poolStatus").textContent = `En práctica: ${info.activeUncaptured.length} | Descubiertas: ${info.seen.length}/${info.entries.length}`;
+  document.getElementById("btnSound").textContent = SAVE.sound ? "🔊" : "🔇";
+
+  const bh = document.getElementById("btnHintTag");
+  bh.textContent = SAVE.showHintTag ? "🏷️ PISTA: ON" : "🏷️ PISTA: OFF";
+  bh.className = "btn btn-toggle " + (SAVE.showHintTag ? "active" : "inactive");
+
+  const bd = document.getElementById("btnDirMode"), inp = document.getElementById("answerInput");
+  if (SAVE.dirMode === "fr2es") {
+    bd.textContent = "🇫🇷 FR → ES"; bd.className = "btn btn-purple";
+    inp.placeholder = "Escribe la traducción en español...";
+  } else {
+    bd.textContent = "🇪🇸 ES → FR"; bd.className = "btn btn-green";
+    inp.placeholder = "Escribe la palabra en francés...";
+  }
+}
+
+function toggleHintTag() { SAVE.showHintTag = !SAVE.showHintTag; persistSave(); SFX.click(); renderPromptCard(); updateTopHUD(); }
+function toggleDirectionMode() { SAVE.dirMode = SAVE.dirMode === "fr2es" ? "es2fr" : "fr2es"; persistSave(); SFX.click(); renderPromptCard(); updateTopHUD(); }
+function toggleSound() { SAVE.sound = !SAVE.sound; persistSave(); updateTopHUD(); if (SAVE.sound) SFX.click(); }
+function togglePause() { isPaused = !isPaused; document.getElementById("btnPause").textContent = isPaused ? "▶️" : "⏸️"; }
+function switchGameMode(mode) { SAVE.gameMode = mode; persistSave(); startEncounter(); }
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); isPaused = false; document.getElementById("btnPause").textContent = "⏸️"; }
+
+function openLevelsModal() { isPaused = true; SFX.click(); renderLevelsGrid(SAVE.currentLevel > 9 ? "shiny" : "normal"); document.getElementById("levelsModal").classList.add("open"); }
+function renderLevelsGrid(tab) {
+  const g = document.getElementById("levelsGrid"); g.innerHTML = "";
+  LEVEL_META.filter(m => tab === "shiny" ? m.shiny : !m.shiny).forEach(m => {
+    const info = getLevelPoolInfo(m.id), pct = info.entries.length ? Math.round((info.captured.length/info.entries.length)*100) : 0;
+    const c = document.createElement("div");
+    c.className = "level-card" + (m.shiny?" shiny-card":"") + (SAVE.currentLevel===m.id?" active":"");
+    c.innerHTML = `<div class="level-card-top"><span style="color:${m.shiny?"#ffd166":"#4cc9f0"}">NV.${m.id}${m.shiny?" ★":""} · ${m.cefr}</span><span>${info.captured.length}/${info.entries.length}</span></div>
+      <div class="level-card-title">GEN ${m.gen}: ${m.region}</div><div style="font-size:17px;color:var(--text-muted)">${m.desc}</div>
+      <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>`;
+    c.onclick = () => { SAVE.currentLevel = m.id; SAVE.gameMode = "vocab"; persistSave(); SFX.discover(); closeModal("levelsModal"); startEncounter(); };
+    g.appendChild(c);
+  });
+}
+
+function openDexModal() {
+  isPaused = true; SFX.click();
+  const sel = document.getElementById("dexLevelFilter");
+  sel.innerHTML = `<option value="all">Todos los niveles (${WORD_DB.length})</option>` +
+    LEVEL_META.map(m => `<option value="${m.id}">Nv.${m.id} ${m.region} (${m.cefr} · ${(LEVEL_MAP[m.id]||[]).length})</option>`).join("");
+  sel.value = String(SAVE.currentLevel);
+  document.getElementById("dexModalTitle").textContent = `📖 LEXI-DEX (${countCaptured()}/${WORD_DB.length})`;
+  document.getElementById("dexDetailBox").classList.remove("open");
+  renderDex(); document.getElementById("dexModal").classList.add("open");
+}
+
+function renderDex() {
+  const lv = document.getElementById("dexLevelFilter").value, st = document.getElementById("dexStatusFilter").value;
+  const q = normText(document.getElementById("dexSearch").value, false, false);
+  const g = document.getElementById("dexGrid"); g.innerHTML = "";
+  const list = WORD_DB.filter(e => {
+    if (lv !== "all" && String(e.level) !== lv) return false;
+    const p = getProg(e.uid);
+    if (st === "captured" && p.count < 5) return false;
+    if (st === "progress" && !(p.seen && p.count >= 1 && p.count < 5)) return false;
+    if (st === "seen" && !(p.seen && p.count === 0)) return false;
+    if (st === "unseen" && p.seen) return false;
+    if (q && !normText(`${e.fr} ${e.es.join(" ")} ${e.poke}`, false, false).includes(q)) return false;
+    return true;
+  });
+  list.slice(0, 220).forEach(e => {
+    const p = getProg(e.uid), cap = p.count >= 5;
+    const cell = document.createElement("div");
+    cell.className = "dex-cell" + (cap?" captured":"") + (e.shiny?" shiny":"") + (!p.seen?" unseen":"");
+    const pips = Array.from({length:5}, (_,i) => `<span class="dex-pip ${cap?"done":i<p.count?"on":""}"></span>`).join("");
+    if (!p.seen) {
+      cell.innerHTML = `<div class="dex-cell-num"><span>#${pad4(e.dex)}</span><span>${e.cefr}</span></div><div style="height:54px;display:flex;align-items:center;justify-content:center;font-family:var(--font-pixel);color:#4a587d;">?</div><div class="dex-cell-word" style="color:#4a587d;">???</div><div class="dex-pips">${pips}</div>`;
+    } else {
+      cell.innerHTML = `<div class="dex-cell-num"><span>#${pad4(e.dex)}</span><span>${e.cefr}${e.shiny?"★":""}</span></div><img class="dex-cell-img pixel-art ${(!cap&&SAVE.silhouetteUntil5)?(e.shiny?"silhouette-shiny":"silhouette"):""}"><div class="dex-cell-word">${e.fr}</div><div class="dex-cell-es">${e.es[0]}</div><div class="dex-pips">${pips}</div>`;
+      setPortraitWithFallback(cell.querySelector("img"), e.dex, e.shiny, cap?"Happy":"Normal");
+      cell.onclick = () => showDexDetail(e);
+    }
+    g.appendChild(cell);
+  });
+}
+
+function showDexDetail(e) {
+  SFX.click(); const p = getProg(e.uid), cap = p.count >= 5, box = document.getElementById("dexDetailBox");
+  box.classList.add("open");
+  box.innerHTML = `
+    <div class="pmd-portrait-frame ${e.shiny?"shiny":""}" style="width:82px;height:82px;"><img id="dexDetImg" class="pixel-art ${(!cap&&SAVE.silhouetteUntil5)?(e.shiny?"silhouette-shiny":"silhouette"):""}"></div>
+    <div style="flex:1;min-width:180px;">
+      <div style="font-family:var(--font-pixel);font-size:10px;color:var(--accent-blue);">#${pad4(e.dex)} ${cap||!SAVE.silhouetteUntil5?e.poke.toUpperCase():"???"} · NV.${e.level} (${e.cefr})</div>
+      <div style="font-family:var(--font-word);font-weight:800;font-size:30px;color:#fff;margin:4px 0;">${e.fr} <button class="btn btn-blue" style="padding:4px 7px;" onclick="speakFrench('${e.fr.replace(/'/g,"\\'")}')">🗣️</button></div>
+      <div style="font-size:21px;color:var(--accent-green);"><strong>${e.es.join(", ")}</strong> <span style="color:var(--text-muted);font-size:17px;">(${e.tag})</span></div>
+      <div style="font-size:17px;color:var(--text-muted);">Maestría: ${p.count}/5 ${cap?"✅ ¡CAPTURADO!":""}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <button class="btn btn-green" id="btnPracDex">🎯 PRACTICAR</button>
+      ${cap ? `<button class="btn btn-primary" id="btnBudDex">🐾 COMPAÑERO</button>` : ""}
+    </div>`;
+  setPortraitWithFallback(document.getElementById("dexDetImg"), e.dex, e.shiny, cap?"Joyous":"Normal");
+  document.getElementById("btnPracDex").onclick = () => { SAVE.currentLevel = e.level; SAVE.gameMode = "vocab"; persistSave(); closeModal("dexModal"); startEncounter(e); };
+  if (cap) document.getElementById("btnBudDex").onclick = () => { SAVE.equipped.buddy = {dex:e.dex,poke:e.poke,shiny:e.shiny}; persistSave(); SFX.buy(); applyCosmetics(); };
+}
+
+let currentShopTab = "balls";
+function openShopModal() { isPaused = true; SFX.click(); renderShopTab(currentShopTab); document.getElementById("shopModal").classList.add("open"); }
+function shopBtn(cat, key, item, owned, eq) {
+  if (eq) return `<button class="btn btn-green" disabled>✅ EQUIPADO</button>`;
+  if (owned) return `<button class="btn btn-blue" onclick="buyOrEquip('${cat}','${key}','${item.id}',0)">EQUIPAR</button>`;
+  return `<button class="btn ${SAVE.coins>=item.price?"btn-primary":"btn-dark"}" onclick="buyOrEquip('${cat}','${key}','${item.id}',${item.price})">🪙 ${item.price}</button>`;
+}
+function renderShopTab(tab) {
+  currentShopTab = tab; document.getElementById("shopCoinsLabel").textContent = SAVE.coins;
+  const g = document.getElementById("shopGrid"), h = document.getElementById("shopTabHint"); g.innerHTML = "";
+  if (tab === "buddy") {
+    h.textContent = "Elige a Pikachu, Eevee o cualquier Pokémon que hayas capturado (5/5).";
+    const list = [{dex:25,poke:"Pikachu",shiny:false},{dex:133,poke:"Eevee",shiny:false}], seen = new Set(["25_0","133_0"]);
+    WORD_DB.forEach(e => { if (isCaptured(e.uid)) { const k = `${e.dex}_${e.shiny?1:0}`; if (!seen.has(k)) { seen.add(k); list.push({dex:e.dex,poke:e.poke,shiny:e.shiny}); } } });
+    const cur = SAVE.equipped.buddy;
+    list.forEach(b => {
+      const eq = cur.dex===b.dex && Boolean(cur.shiny)===Boolean(b.shiny);
+      const c = document.createElement("div"); c.className = "shop-card owned" + (eq?" equipped":"");
+      c.innerHTML = `<div class="pmd-portrait-frame ${b.shiny?"shiny":""}" style="width:62px;height:62px;"><img class="pixel-art"></div><div class="shop-name">${b.shiny?"★ ":""}${b.poke}</div><button class="btn ${eq?"btn-green":"btn-blue"}">${eq?"✅ ACTIVO":"🐾 ELEGIR"}</button>`;
+      setPortraitWithFallback(c.querySelector("img"), b.dex, b.shiny, "Happy");
+      c.querySelector("button").onclick = () => { SAVE.equipped.buddy = b; persistSave(); SFX.buy(); applyCosmetics(); renderShopTab("buddy"); };
+      g.appendChild(c);
+    });
+    return;
+  }
+  const map = { balls:["ball","Poké Balls"], themes:["theme","Temas visuales"], particles:["particle","Partículas"], auras:["aura","Auras y marcos"], titles:["title","Títulos de prestigio"] };
+  const [eqKey, desc] = map[tab]; h.textContent = desc;
+  COSMETICS[tab].forEach(it => {
+    const owned = SAVE.owned[tab].includes(it.id), eq = SAVE.equipped[eqKey] === it.id;
+    let prev = it.icon || "";
+    if (tab === "balls") prev = `<div class="ball-style ${it.cls}" style="width:42px;height:42px;"></div>`;
+    else if (tab === "themes") prev = `<div class="theme-swatch">${it.colors.map(x=>`<div style="background:${x}"></div>`).join("")}</div>`;
+    const c = document.createElement("div"); c.className = "shop-card" + (owned?" owned":"") + (eq?" equipped":"");
+    c.innerHTML = `<div class="shop-preview">${prev}</div><div class="shop-name">${it.name}</div><div class="shop-desc">${it.desc}</div>${shopBtn(tab,eqKey,it,owned,eq)}`;
+    g.appendChild(c);
+  });
+}
+function buyOrEquip(cat, eqKey, id, price) {
+  if (!SAVE.owned[cat].includes(id)) {
+    if (SAVE.coins < price) { SFX.wrong(); document.getElementById("shopTabHint").innerHTML = `<span style="color:var(--accent-red)">❌ Te faltan ${price - SAVE.coins}🪙</span>`; return; }
+    SAVE.coins -= price; SAVE.owned[cat].push(id); SFX.buy();
+  } else SFX.click();
+  SAVE.equipped[eqKey] = id; persistSave(); applyCosmetics(); checkAchievements(); updateTopHUD(); renderShopTab(currentShopTab);
+}
+
+function openSettingsModal() { isPaused = true; SFX.click(); document.getElementById("setTimer").value = String(SAVE.timerSeconds); syncSettingsBtns(); document.getElementById("settingsModal").classList.add("open"); }
+function syncSettingsBtns() {
+  [["btnSetAutoSpeak","autoSpeak"],["btnSetStrictAcc","strictAccents"],["btnSetSilhouette","silhouetteUntil5"]].forEach(([id,k]) => {
+    const b = document.getElementById(id); b.textContent = SAVE[k] ? "ON" : "OFF"; b.className = "btn btn-toggle " + (SAVE[k]?"active":"inactive");
+  });
+}
+function toggleSetting(k) { SAVE[k] = !SAVE[k]; persistSave(); SFX.click(); syncSettingsBtns(); if (k==="silhouetteUntil5" && currentEntry) applySilhouetteClass(isCaptured(currentEntry.uid), currentEntry.shiny); }
+function updateTimerSetting() { SAVE.timerSeconds = parseInt(document.getElementById("setTimer").value,10); timeMax = SAVE.timerSeconds; timeLeft = Math.min(timeLeft, timeMax||999); persistSave(); updateTimerVisual(); }
+function exportSave() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(SAVE,null,2)],{type:"application/json"})); a.download = `pokefrancais_save_${new Date().toISOString().slice(0,10)}.json`; a.click(); }
+function importSave(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { localStorage.setItem(SAVE_KEY, r.result); SAVE = loadSave(); persistSave(); buildDatabase(); applyCosmetics(); updateTopHUD(); closeModal("settingsModal"); startEncounter(); alert("✅ ¡Partida importada!"); } catch { alert("❌ JSON inválido"); } }; r.readAsText(f); }
+function resetSave() { if (!confirm("⚠️ ¿Borrar todo el progreso de POKÉFRANÇAIS?")) return; localStorage.removeItem(SAVE_KEY); SAVE = defaultSave(); buildDatabase(); applyCosmetics(); updateTopHUD(); closeModal("settingsModal"); startEncounter(); }
+
+// French Accent Helper Buttons (insert character without closing keyboard!)
+document.querySelectorAll(".acc-key").forEach(btn => {
+  btn.addEventListener("pointerdown", () => { if (isMobileTyping) keepFocusUntil = Date.now() + 450; });
+  btn.addEventListener("mousedown", e => e.preventDefault());
+  btn.onclick = () => {
+    const inp = document.getElementById("answerInput"), ch = btn.dataset.ch;
+    const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
+    inp.value = inp.value.slice(0, s) + ch + inp.value.slice(e);
+    inp.setSelectionRange(s + ch.length, s + ch.length);
+    inp.focus();
+  };
+});
+
+// STABLE MOBILE FLOATING KEYBOARD MODE (ONLY ON USER TAP!)
+const ansInput = document.getElementById("answerInput");
+let isMobileTyping = false, userTappedInput = false, keepFocusUntil = 0, baseViewportH = window.innerHeight, kbWasVisible = false;
+
+document.querySelectorAll(".command-panel button").forEach(btn => {
+  if (btn.id === "btnMobCloseKb") return;
+  btn.addEventListener("pointerdown", () => { if (isMobileTyping) keepFocusUntil = Date.now() + 450; });
+  btn.addEventListener("mousedown", e => { if (isMobileTyping) e.preventDefault(); });
+});
+
+function syncVV() {
+  if (!isMobileTyping) return;
+  const vv = window.visualViewport, h = vv ? vv.height : window.innerHeight, top = vv ? vv.offsetTop : 0;
+  document.documentElement.style.setProperty("--vv-h", `${Math.round(h)}px`);
+  document.documentElement.style.setProperty("--vv-top", `${Math.round(top)}px`);
+  if (h < baseViewportH - 110) kbWasVisible = true;
+  else if (kbWasVisible && h >= baseViewportH - 55) exitMobileTyping();
+}
+function enterMobileTyping() {
+  if (window.innerWidth > 860 || document.querySelector(".modal-backdrop.open") || isMobileTyping) return;
+  baseViewportH = Math.max(window.innerHeight, window.visualViewport ? window.visualViewport.height : window.innerHeight);
+  kbWasVisible = false; isMobileTyping = true; document.body.classList.add("mobile-typing");
+  syncVV(); setTimeout(syncVV, 160); setTimeout(syncVV, 350);
+}
+function exitMobileTyping() {
+  if (!isMobileTyping) return;
+  isMobileTyping = false; userTappedInput = false; kbWasVisible = false;
+  document.body.classList.remove("mobile-typing");
+  if (document.activeElement === ansInput) ansInput.blur();
+}
+ansInput.addEventListener("pointerdown", () => { if (window.innerWidth <= 860) { userTappedInput = true; setTimeout(() => userTappedInput = false, 700); } });
+ansInput.addEventListener("focus", () => {
+  if (window.innerWidth > 860 || isMobileTyping) return;
+  if (!userTappedInput) { ansInput.blur(); return; }
+  userTappedInput = false; enterMobileTyping();
+});
+ansInput.addEventListener("blur", () => {
+  if (!isMobileTyping) return;
+  if (Date.now() < keepFocusUntil) { setTimeout(() => { if (isMobileTyping) ansInput.focus(); }, 20); return; }
+  exitMobileTyping();
+});
+document.getElementById("arenaWrapper").addEventListener("pointerdown", e => { if (isMobileTyping && !e.target.closest("button")) exitMobileTyping(); });
+if (window.visualViewport) { window.visualViewport.addEventListener("resize", syncVV); window.visualViewport.addEventListener("scroll", syncVV); }
+
+document.addEventListener("keydown", e => {
+  if (document.getElementById("discoveryModal").classList.contains("open")) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeDiscoveryModal(); }
+    return;
+  }
+  const openM = Array.from(document.querySelectorAll(".modal-backdrop.open"))[0];
+  if (openM) { if (e.key === "Escape") closeModal(openM.id); return; }
+  if (e.key === "Tab") { e.preventDefault(); toggleHintTag(); }
+  else if (e.key === "Escape") { e.preventDefault(); togglePause(); }
+  else if (e.key === "Enter" && document.activeElement === ansInput) { e.preventDefault(); submitAnswer(); }
+});
+
+// BOOT
+buildDatabase();
+applyCosmetics();
+updateTopHUD();
+requestAnimationFrame(mainRenderLoop);
+startEncounter();
+hydrateFullFrenchDict(false);
+</script>
+
+<!-- Módulo Pro (Práctica Suprema, Tryhard Gimnasios, 55 Logros + Platino, Flashcards, Offline Sprites y Cross-Save) -->
+<script src="pokefrancais_pro.js?v=1"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); deferredInstallPrompt = e;
+    const nav = document.querySelector(".nav-buttons");
+    if (nav && !document.getElementById("btnInstallPwa")) {
+      const btn = document.createElement("button");
+      btn.id = "btnInstallPwa"; btn.className = "btn btn-green"; btn.textContent = "📲 INSTALAR";
+      btn.onclick = async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; btn.remove(); };
+      nav.prepend(btn);
+    }
+  });
+</script>
+</body>
+</html>
